@@ -1,0 +1,12 @@
+{
+ "schema": "itch-split-v1",
+ "contract": "itch-v1",
+ "universe": ["CETX", "WVE", "QBTS", "SOXL", "INTC", "WBD", "RGTI", "IREN", "TQQQ", "SOFI", "BMNR", "TWG", "FULC", "SMCI", "RKLB", "CIFR"],
+ "universe_rule": "chosen from the 2025-12-08 scan only: round lot 100, $5-$60 last add price, >=5000 executions, alphabetic, top 16 by executions",
+ "days": {"train": ["2025-12-08", "2025-12-09", "2025-12-10"],
+          "validation": ["2025-12-11"],
+          "test": ["2025-12-12"]},
+ "held_out_symbols": ["FULC", "RGTI", "SOXL", "WVE"],
+ "held_out_rule": "every fourth symbol in alphabetical order (indices 3, 7, 11, 15); never used for fitting, shifts, or thresholds; evaluated on the test day only",
+ "sealed": "test day rows are read only by the final evaluation after all fitting and threshold choices"
+}

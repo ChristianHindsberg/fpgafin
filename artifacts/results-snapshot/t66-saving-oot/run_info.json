@@ -1,0 +1,44 @@
+{
+ "name": "t66-saving-oot",
+ "title": "Frozen T65 saving model out of time",
+ "command": "python -m src.commands.itch_saving_oot report --split manifests/itch-split-v1.json --output-dir results/t66-saving-oot",
+ "git_commit": "dccc29b8e834faab2fbb639e879015cee77e219b",
+ "git_dirty": false,
+ "date": "2026-10-27",
+ "machine": "lab machine",
+ "inputs": [
+  "results/t66-saving-oot/components/*/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/t66-saving-oot/models/*"
+ ],
+ "hypothesis": "T66 (pre-registered in docs/preregistrations/T66-saving-model-out-of-time.md): the frozen f2f4__contract teacher zero rule beats always-post at 1 us pessimistic under F2+F4 at contract fees, pooled over the out-of-time symbol-days of 2026-05-15, 05-18, 06-12, 2019-03-27, 2019-07-30 and 2021-08-13.",
+ "how_to_analyse": {
+  "tables": {
+   "report.json": "verdict; fits/<fit>/<all|2026|2019-2021>/<policy>: pooled gain with day-clustered bootstrap, symbol-day sign-flip p, t interval over day means, breakdown; fits/<fit>/by_status; symbols (status per symbol-day)",
+   "gains.csv": "one row per symbol-day, fit and policy at the reference cell",
+   "curve.csv": "pooled always-post, rule saving and gain per latency and bound"
+  },
+  "plots": [],
+  "confirms_if": "verdict.status == 'confirmed': day-clustered 95% interval of the pooled gain above zero and gain > 0 on >= 70% of symbol-days",
+  "refutes_if": "verdict.status == 'refuted': pooled mean gain <= 0"
+ },
+ "evidence_label": "research-model-one-week evaluated frozen out of time; secondary analysis next to the frozen itch-v1 contract, not a policy and not a profitability claim",
+ "caveats": [
+  "The depth walk ignores hidden liquidity and market impact (T64).",
+  "F2 still credits fills from worse-price executions on one venue (T64).",
+  "2019-2021 symbols are mostly new (not in the v1 universe); the feature shifts are the frozen v1 shifts.",
+  "2019-01-30, 2020-01-30 and 2021-07-13 are not used: their event files are no longer on the lab.",
+  "Six days: the day-clustered bootstrap has few clusters."
+ ],
+ "models": {
+  "source": "<lab worktree>/results/t65-saving-fidelity/models",
+  "sha256": {
+   "f2f4__contract/saving-policy.json": "484f83a5d2def2048d79cf7fc3751ff56909eaced49ae8b87c1717a9838e2803",
+   "f2f4__contract/saving-tree-int8.json": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6",
+   "f2f4__contract/saving-model.joblib": "a1d442775ac7b73bb6d138b8ebb67ed2f06a3c051428c9832e99f0f5b2b9f398",
+   "f2f4__cap10_rebate8/saving-policy.json": "563631a2aacc56361de89117b9234ca54d6a3fb31ce1f87a3223ac814ba2f55a",
+   "f2f4__cap10_rebate8/saving-tree-int8.json": "ba7deadf60f794555fe2e869bceee6743f5ca4b11a25c56631c3cf2b424a5889",
+   "f2f4__cap10_rebate8/saving-model.joblib": "892a38d4b40d22fa031163c1cbb3f72617abf55149777e7cb87fa024e30dc8d0"
+  }
+ }
+}

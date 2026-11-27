@@ -1,0 +1,35 @@
+{
+ "name": "itch-must-complete-saving",
+ "title": "Must-complete saving model against always-post on the sealed day",
+ "command": "python -m src.commands.itch_must_complete report-saving --split manifests/itch-split-v1.json --models results/itch-models --output-dir results/itch-must-complete --saving-dir results/itch-must-complete-saving",
+ "git_commit": "b230b0fecccfef51dd657f32e80361024396f261",
+ "git_dirty": false,
+ "date": "2026-10-27",
+ "machine": "lab machine",
+ "inputs": [
+  "results/itch-must-complete/components/2025-12-12/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/itch-must-complete-saving/{saving-policy.json,saving-tree-int8.json,saving-model.joblib}"
+ ],
+ "hypothesis": "H1 (pre-registered in docs/preregistrations/T62-must-complete-saving-model.md): a gradient-boosted model trained on the must-complete saving label at the reference cell (1 us, pessimistic) on train days 2025-12-08..10 (seen symbols), used as 'post iff predicted saving > 0', beats always-post on the sealed day 2025-12-12.",
+ "how_to_analyse": {
+  "tables": {
+   "report.json": "h1 (pre-registered verdict and criteria), per group the saving of every policy in every cell with bands, gain_vs_always_post (paired tests at 1 us pessimistic)",
+   "saving.csv": "group, policy, latency, bound: saving per covered candidate with a 95% bootstrap band over symbol-days"
+  },
+  "plots": [
+   "curve.png: saving per candidate against latency (always-post, oracle, the zero rules)"
+  ],
+  "confirms_if": "h1.status == 'confirmed': saving_teacher_zero minus always_post at 1 us pessimistic is positive with a 95% symbol-day bootstrap band above zero on seen symbols, positive on at least 3 of 4 held-out symbol-days, and saving_tree_int8_zero keeps at least 70% of the teacher's seen gain",
+  "refutes_if": "h1.status == 'refuted': the seen-symbol mean difference saving_teacher_zero minus always_post at 1 us pessimistic is <= 0"
+ },
+ "evidence_label": "research-model-one-week; secondary analysis next to the frozen itch-v1 contract, not a policy and not a profitability claim",
+ "caveats": [
+  "Research model from one week of sample data; not a market policy and not a profitability claim.",
+  "Fees are the assumed contract values (TAKER_FEE, MAKER_REBATE), unconfirmed for the sample dates.",
+  "Taking at the deadline assumes the far touch has room for 100 shares and no market impact.",
+  "Feature shifts are the frozen itch-v1 shifts (fitted on the same training days); the saving label is a secondary analysis and does not change the itch-v1 contract.",
+  "Held-out n = 4 symbol-days: the smallest two-sided sign-flip p is 0.125.",
+  "Latencies inside the 30 us race window are bracketed by the bounds, not resolved."
+ ]
+}

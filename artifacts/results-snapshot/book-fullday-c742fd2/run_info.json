@@ -1,0 +1,28 @@
+{
+ "name": "book-fullday-c742fd2",
+ "title": "Full-day RTL simulation of the pipelined order book (c742fd2) on all 80 symbol-days",
+ "command": "book_day.py <day> <SYMBOL> out/<day>_<SYMBOL>.json (iverilog, lab machine worktree wt-book; script archived here)",
+ "git_commit": "c742fd2",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "lab machine",
+ "inputs": [
+  "data/itch/derived/2025-12-0{8..12}/<SYMBOL>.npz"
+ ],
+ "hypothesis": "Registering the second-best search masks in TWAIT keeps the book bit-exact with replay_book on every decision and feature over full trading days, and the RTL still faults on every day the capacity model calls not exact.",
+ "how_to_analyse": {
+  "tables": {
+   "out/<day>_<SYMBOL>.json": "one symbol-day: events, capacity, rtl_status (fault), python/rtl decisions, bit_exact, first_mismatch"
+  },
+  "plots": [
+   "bit_exact / python_decisions per symbol-day, coloured by exact_on_chip"
+  ],
+  "confirms_if": "37/37 exact days bit-exact and every other day faults",
+  "refutes_if": "any exact day with a mismatch, or a non-exact day without a fault"
+ },
+ "evidence_label": "RTL simulation",
+ "caveats": [
+  "candidate 0 only",
+  "RTL run in a worktree whose itch_book.sv matched the committed c742fd2 file after LF normalisation"
+ ]
+}

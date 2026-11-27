@@ -1,0 +1,103 @@
+{
+ "schema": "itch-day-manifest-v1",
+ "trading_day": "2019-12-30",
+ "source_url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+ "source_file": "12302019.NASDAQ_ITCH50.gz",
+ "source_bytes": 3524013057,
+ "source_sha256": "ef03df46a27e6bda4dead017f84c2e3979df7211f02c7868b51d53fceb99c689",
+ "decompressed_bytes": 8251407909,
+ "directory_symbols": 8906,
+ "universe": "manifests/itch-universe-2019-12-30.json (universe v2, per-day, same rule as v1) plus any v1 symbols present",
+ "missing_symbols": [],
+ "extracted": {
+  "NIO": {
+   "events": 753556,
+   "sha256": "e9ecedaefc4c5403672c0951b3f15dbe149a427d7b054a7de935e9d74c761fef"
+  },
+  "AMD": {
+   "events": 1512177,
+   "sha256": "dcf3d2440a8d719e8f0dc02e48e65e5ad1b138fe0a67c3bcc792bdd3912a0511"
+  },
+  "SVRA": {
+   "events": 298310,
+   "sha256": "0b955c4f689e96176954a283960c18dafc3b6085f17fdc2af3ae7b3e395e40cf"
+  },
+  "MU": {
+   "events": 802503,
+   "sha256": "fe54152a74f69d916a53f824c092ec18123c50371945d4f4a2c90e75a1ecdf1f"
+  },
+  "INTC": {
+   "events": 752841,
+   "sha256": "725f1a4dad684dc209d4a66caea8aa86921167862e89ac56b468cf9a2943e031"
+  },
+  "LK": {
+   "events": 367594,
+   "sha256": "5bdf75d83e75c57bdccbe2b9f23c2835def03dba6d58ddd534d65498f2a598be"
+  },
+  "TVIX": {
+   "events": 824825,
+   "sha256": "83a30a895a3ae567eec197ff358a6a30445f36adefbf3a0f7ddbda37a5cb4e32"
+  },
+  "NUGT": {
+   "events": 835930,
+   "sha256": "1a54f37353f829605d88a5a97e50cf14e5613adbd90215726049e7613d25c249"
+  },
+  "LYFT": {
+   "events": 229032,
+   "sha256": "325835d534231bc438f6e24e91c7726ed689f25a971f5ff8877ae79338603b14"
+  },
+  "VXX": {
+   "events": 577604,
+   "sha256": "777b727118e675482d006b71693c3675620209bf3ebcf8192ae6a0e5d91d9234"
+  },
+  "MIK": {
+   "events": 291722,
+   "sha256": "f883b92c631f5d1705e23372fdc723285fb5d2921a21a90d3ef39ec7cd1c5718"
+  },
+  "RAD": {
+   "events": 327173,
+   "sha256": "31bf3bd7689c1c5382a8ecd1eead3ed061be4e28c302be2e2aa2f08ef58f13d6"
+  },
+  "CMCSA": {
+   "events": 444357,
+   "sha256": "56a5420dc2553ed2767255a787dd27bf74b1f68f34f672c889f012e3aa480c4b"
+  },
+  "CSCO": {
+   "events": 550480,
+   "sha256": "d7f6579a0df2b1c1197bf1a956d74b97c8ab3e3d5805c7ef1dd8bcc37405d1b3"
+  },
+  "LEN": {
+   "events": 296274,
+   "sha256": "51e03d65f2ff373e88ccbc476b43bb3fca62abaaf821b09bcaf897f067815485"
+  },
+  "EWZ": {
+   "events": 771194,
+   "sha256": "9ef2aef37e0e274ae78d8c592678d67a86d00a7c2004996951d6042ee3fd8aec"
+  },
+  "CETX": {
+   "events": 1964,
+   "sha256": "954fbaabcaa241bbea265c388038542f40212b036142637797ac6f7f9510bd82"
+  },
+  "WVE": {
+   "events": 88725,
+   "sha256": "c9832186ffef74b1f542386c2d119631afff3aaf72703445f6ddcaa879cbfdf1"
+  },
+  "SOXL": {
+   "events": 216414,
+   "sha256": "4d1a2675cf28044f20d688a3b45550dec90bd4cd4b611ccea412d411c7e8f5f0"
+  },
+  "TQQQ": {
+   "events": 1625854,
+   "sha256": "31e104b8f9f631e9bca7ae51e8fb821c1bbcc0c88ffd4b91613edeb9a6a3fdc9"
+  },
+  "FULC": {
+   "events": 1325,
+   "sha256": "69119f821e178f479d3f5ebcba20d0c2970926d11937de1cefbc8d5be152f123"
+  }
+ },
+ "source_md5": "23514ef98821448a3f8f4c5b4095f3f5",
+ "download_check": "server .md5sum returned HTTP 404 and .done returned HTTP 000; md5 and SHA-256 computed locally",
+ "download_date": "2026-10-27 UTC (lab machine, raw file deleted after extraction)",
+ "date_check": "see results/date-check-extra/2019-12-30.json",
+ "analysis": ""
+}

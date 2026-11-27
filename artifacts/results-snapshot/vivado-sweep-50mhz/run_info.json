@@ -1,0 +1,31 @@
+{
+ "name": "vivado-sweep-50mhz",
+ "title": "Vivado directive sweep at 50 MHz (eth and uart_itch)",
+ "command": "boards/nexys_a7/build.sh <design> with 10 placement/routing directive combinations (sweep run on the lab machine; outputs in <lab scratch>/sweep50/)",
+ "git_commit": "d695697deb7ca39ce8bff7ff417d24edb0dc6d8e",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "lab machine, Vivado 2025.2",
+ "inputs": [
+  "RTL of d695697",
+  "boards/nexys_a7/build.tcl",
+  "<lab scratch>/sweep50/"
+ ],
+ "hypothesis": "The 50 MHz core closes timing robustly, not by luck of the default strategy: most placement/routing directive combinations meet timing for both designs, so a small RTL change or another Vivado run is unlikely to lose the margin.",
+ "how_to_analyse": {
+  "tables": {
+   "sweep.csv": "one row per design and directive pair: wns_ns and whs_ns (routed, ns), met = true when wns_ns >= 0"
+  },
+  "plots": [
+   "dot plot of wns_ns per place_directive, one panel per design, zero line marked"
+  ],
+  "confirms_if": "met is true for all or nearly all rows, and the Default row matches the board build (eth +0.227, uart_itch +0.159)",
+  "refutes_if": "several directives fail or WNS spreads across zero; here uart_itch AltSpreadLogic_high fails (-0.273 ns), so the margin is thin"
+ },
+ "evidence_label": "provisional-smoke-hardware (timing closure only, not board evidence)",
+ "caveats": [
+  "Failing path: book ask_best -> next_ask_pre, 20.24 ns, 34 logic levels (17 CARRY4), 68% routing, in the second-best-level search; it is to be pipelined.",
+  "There is no placement seed option for this part; the Default run reproduces the board builds exactly.",
+  "Values were transcribed from the sweep outputs on the lab machine; the raw reports are not in this repository."
+ ]
+}

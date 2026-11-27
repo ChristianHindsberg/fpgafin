@@ -1,0 +1,3 @@
+top risk_gate
+wns_ns 6.667
+whs_ns 0.134

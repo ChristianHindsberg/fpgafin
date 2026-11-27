@@ -1,0 +1,41 @@
+{
+ "name": "saving-fresh-days (T72 pooled)",
+ "title": "Confirmatory test of the frozen saving model on fresh days",
+ "command": "python -m src.commands.itch_saving_fresh report --split manifests/itch-split-v1.json --output-dir results/t72-pooled --day 2021-07-13 --day 2020-01-30 --day 2019-12-30 --day 2019-10-30 --day 2019-10-18 --day 2019-08-30 --day 2019-01-30",
+ "git_commit": "fca236fbddcbadfb18a60efdd2c7f0f458f86a4a",
+ "git_dirty": false,
+ "date": "2026-10-28",
+ "machine": "lab machine",
+ "inputs": [
+  "results/t72-pooled/components/*/*.npz",
+  "results/t72-pooled/extras/*/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/t72-pooled/models/*"
+ ],
+ "hypothesis": "T72 pooled T70's test (pre-registered in docs/preregistrations/T70-saving-model-fresh-days.md and, for T72, T72-saving-model-last-fresh-days.md) on 2021-07-13, 2020-01-30, 2019-12-30, 2019-10-30, 2019-10-18, 2019-08-30, 2019-01-30: on fresh days never scored by a saving analysis, on the v1 universe symbols present, F2+F4 at contract fees, 1 us pessimistic, shortfall-priced walks and a 0.5-tick haircut on every take, the frozen T65 teacher zero rule beats always-post: the mean of the day means is > 0 and at least 75% of the days are positive. Secondary: the same with a depth guard (take now only if the far side covers 100 shares at decision time).",
+ "how_to_analyse": {
+  "tables": {
+   "report.json": "verdicts; groups/<primary|primary_no_cetx|all>/gain/<scenario>/<policy>: mean of day means, day means, positive days, t over day means, pooled symbol-day mean, median, candidate-weighted mean, sign-flip p",
+   "gains.csv": "one row per symbol-day, scenario and policy at the reference cell"
+  },
+  "plots": [
+   "bar: day means of the primary and guarded rules"
+  ],
+  "confirms_if": "verdicts.primary.status == 'confirmed' (mean of day means > 0 and >= 75% of fresh days positive)",
+  "refutes_if": "mean of the day means <= 0"
+ },
+ "evidence_label": "research-model-one-week evaluated frozen on fresh days; secondary analysis next to the frozen itch-v1 contract, not a policy and not a profitability claim",
+ "caveats": [
+  "7 days: an interval over days has df = 6.",
+  "The fresh days are 2019-2021, older than the 2025-12 training week: an across-years test, not a forward one.",
+  "The depth walk ignores hidden liquidity; the haircut is a flat stand-in for market impact."
+ ],
+ "models": {
+  "f2f4__contract/saving-policy.json": "484f83a5d2def2048d79cf7fc3751ff56909eaced49ae8b87c1717a9838e2803",
+  "f2f4__contract/saving-tree-int8.json": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6",
+  "f2f4__contract/saving-model.joblib": "a1d442775ac7b73bb6d138b8ebb67ed2f06a3c051428c9832e99f0f5b2b9f398",
+  "f2f4__cap10_rebate8/saving-policy.json": "563631a2aacc56361de89117b9234ca54d6a3fb31ce1f87a3223ac814ba2f55a",
+  "f2f4__cap10_rebate8/saving-tree-int8.json": "ba7deadf60f794555fe2e869bceee6743f5ca4b11a25c56631c3cf2b424a5889",
+  "f2f4__cap10_rebate8/saving-model.joblib": "892a38d4b40d22fa031163c1cbb3f72617abf55149777e7cb87fa024e30dc8d0"
+ }
+}

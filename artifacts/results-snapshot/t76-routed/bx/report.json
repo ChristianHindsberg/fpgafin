@@ -1,0 +1,1589 @@
+{
+ "schema": "itch-saving-fresh-v1",
+ "contract": {
+  "version": "itch-v1",
+  "units": {
+   "time": "ns since midnight",
+   "price": "ITCH price(4)",
+   "size": "shares",
+   "markout": "half price(4) units per share"
+  },
+  "tick": 100,
+  "order_shares": 100,
+  "candidates": [
+   {
+    "side": 1,
+    "offset_ticks": 0
+   },
+   {
+    "side": 1,
+    "offset_ticks": 1
+   },
+   {
+    "side": -1,
+    "offset_ticks": 0
+   },
+   {
+    "side": -1,
+    "offset_ticks": 1
+   }
+  ],
+  "book": {
+   "tick": 100,
+   "decision_spacing_ns": 1000000000,
+   "open_exclusion_ns": 300000000000,
+   "close_exclusion_ns": 300000000000,
+   "flow_half_life_log2": 23,
+   "maximum_spread_ticks": 20
+  },
+  "feature_names": [
+   "spread_ticks",
+   "near_touch_shares",
+   "far_touch_shares",
+   "near_touch_orders",
+   "far_touch_orders",
+   "near_level1_shares",
+   "far_level1_shares",
+   "touch_imbalance_shares",
+   "queue_ahead_shares",
+   "offset_ticks",
+   "near_add_flow",
+   "near_cancel_flow",
+   "near_execution_flow",
+   "far_add_flow",
+   "far_cancel_flow",
+   "far_execution_flow",
+   "last_execution_sign",
+   "last_execution_age_log2",
+   "near_touch_age_log2",
+   "far_touch_age_log2"
+  ],
+  "feature_quantization": "q = sat_int8(round_ties_away(x / 2**shift)), shift fitted on training days only",
+  "fill_horizons_ns": [
+   1000000,
+   10000000,
+   100000000,
+   1000000000
+  ],
+  "order_life_ns": 1000000000,
+  "markouts_ns": [
+   1000000,
+   100000000,
+   1000000000
+  ],
+  "policy_markout_ns": 100000000,
+  "latency_grid_ns": [
+   100,
+   1000,
+   10000,
+   30000,
+   100000,
+   1000000,
+   10000000
+  ],
+  "reference_latency_ns": 1000,
+  "bounds": [
+   "optimistic",
+   "pessimistic"
+  ],
+  "race_window_ns": 30000,
+  "reference_bound": "pessimistic",
+  "maker_rebate_price4": 20,
+  "taker_fee_price4": 30,
+  "fees_status": "assumed; confirm against the Nasdaq price list",
+  "sha256": "a696295740e5d8f19ef9f53d092937e59a6bc3c24de7bb12a604cda958943fff"
+ },
+ "units": "half price(4) units x shares per covered candidate",
+ "reference_cell": {
+  "latency_ns": 1000,
+  "bound": "pessimistic"
+ },
+ "fresh_days": [
+  "2019-03-27",
+  "2019-07-30"
+ ],
+ "days_scored_primary": [
+  "2019-03-27",
+  "2019-07-30"
+ ],
+ "days_without_components": [],
+ "days_without_primary_symbol_days": [],
+ "excluded_symbol_days": [
+  [
+   "2019-03-27",
+   "CETX"
+  ],
+  [
+   "2019-07-30",
+   "FULC"
+  ]
+ ],
+ "scored_symbols": {
+  "2019-03-27": [
+   "AMD",
+   "AMRN",
+   "CMCSA",
+   "CNC",
+   "CSCO",
+   "CVS",
+   "EWZ",
+   "INTC",
+   "IQ",
+   "JD",
+   "MU",
+   "QCOM",
+   "SOXL",
+   "TQQQ",
+   "TVIX",
+   "VXXB",
+   "WDC",
+   "WVE"
+  ],
+  "2019-07-30": [
+   "AMD",
+   "BERY",
+   "CETX",
+   "DISH",
+   "INTC",
+   "LK",
+   "MDR",
+   "MO",
+   "MU",
+   "MYL",
+   "NOV",
+   "PFE",
+   "SOXL",
+   "SSNC",
+   "TQQQ",
+   "TVIX",
+   "UAA",
+   "UVXY",
+   "VXX",
+   "WVE"
+  ]
+ },
+ "scenarios": [
+  [
+   "walk",
+   "walk",
+   0.0
+  ],
+  [
+   "short",
+   "short",
+   0.0
+  ],
+  [
+   "short_k0.5",
+   "short",
+   0.5
+  ]
+ ],
+ "primary_scenario": "short_k0.5",
+ "shortfall_ticks": 1,
+ "policies": [
+  "saving_teacher_zero",
+  "saving_tree_int8_zero",
+  "saving_teacher_zero_guard",
+  "saving_tree_int8_zero_guard"
+ ],
+ "models": {
+  "f2f4__contract/saving-policy.json": "484f83a5d2def2048d79cf7fc3751ff56909eaced49ae8b87c1717a9838e2803",
+  "f2f4__contract/saving-tree-int8.json": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6",
+  "f2f4__contract/saving-model.joblib": "a1d442775ac7b73bb6d138b8ebb67ed2f06a3c051428c9832e99f0f5b2b9f398",
+  "f2f4__cap10_rebate8/saving-policy.json": "563631a2aacc56361de89117b9234ca54d6a3fb31ce1f87a3223ac814ba2f55a",
+  "f2f4__cap10_rebate8/saving-tree-int8.json": "ba7deadf60f794555fe2e869bceee6743f5ca4b11a25c56631c3cf2b424a5889",
+  "f2f4__cap10_rebate8/saving-model.joblib": "892a38d4b40d22fa031163c1cbb3f72617abf55149777e7cb87fa024e30dc8d0"
+ },
+ "resamples": 10000,
+ "seed": 20261026,
+ "checks": {
+  "short_walk_symbol_days": [
+   [
+    "2019-03-27",
+    "WVE",
+    230
+   ],
+   [
+    "2019-07-30",
+    "LK",
+    15470
+   ],
+   [
+    "2019-07-30",
+    "WVE",
+    508
+   ]
+  ],
+  "changed_by_shortfall": [
+   [
+    "2019-03-27",
+    "AMD"
+   ],
+   [
+    "2019-03-27",
+    "AMRN"
+   ],
+   [
+    "2019-03-27",
+    "CMCSA"
+   ],
+   [
+    "2019-03-27",
+    "CNC"
+   ],
+   [
+    "2019-03-27",
+    "CSCO"
+   ],
+   [
+    "2019-03-27",
+    "CVS"
+   ],
+   [
+    "2019-03-27",
+    "EWZ"
+   ],
+   [
+    "2019-03-27",
+    "INTC"
+   ],
+   [
+    "2019-03-27",
+    "IQ"
+   ],
+   [
+    "2019-03-27",
+    "JD"
+   ],
+   [
+    "2019-03-27",
+    "MU"
+   ],
+   [
+    "2019-03-27",
+    "QCOM"
+   ],
+   [
+    "2019-03-27",
+    "SOXL"
+   ],
+   [
+    "2019-03-27",
+    "TQQQ"
+   ],
+   [
+    "2019-03-27",
+    "TVIX"
+   ],
+   [
+    "2019-03-27",
+    "VXXB"
+   ],
+   [
+    "2019-03-27",
+    "WDC"
+   ],
+   [
+    "2019-03-27",
+    "WVE"
+   ],
+   [
+    "2019-07-30",
+    "AMD"
+   ],
+   [
+    "2019-07-30",
+    "BERY"
+   ],
+   [
+    "2019-07-30",
+    "CETX"
+   ],
+   [
+    "2019-07-30",
+    "DISH"
+   ],
+   [
+    "2019-07-30",
+    "INTC"
+   ],
+   [
+    "2019-07-30",
+    "LK"
+   ],
+   [
+    "2019-07-30",
+    "MDR"
+   ],
+   [
+    "2019-07-30",
+    "MO"
+   ],
+   [
+    "2019-07-30",
+    "MU"
+   ],
+   [
+    "2019-07-30",
+    "MYL"
+   ],
+   [
+    "2019-07-30",
+    "NOV"
+   ],
+   [
+    "2019-07-30",
+    "PFE"
+   ],
+   [
+    "2019-07-30",
+    "SOXL"
+   ],
+   [
+    "2019-07-30",
+    "SSNC"
+   ],
+   [
+    "2019-07-30",
+    "TQQQ"
+   ],
+   [
+    "2019-07-30",
+    "TVIX"
+   ],
+   [
+    "2019-07-30",
+    "UAA"
+   ],
+   [
+    "2019-07-30",
+    "UVXY"
+   ],
+   [
+    "2019-07-30",
+    "VXX"
+   ],
+   [
+    "2019-07-30",
+    "WVE"
+   ]
+  ]
+ },
+ "groups": {
+  "primary": {
+   "symbol_days": 9,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 9,
+      "mean": 5082.4489175297385,
+      "t_ci95_low": 868.0265765604863,
+      "t_ci95_high": 9296.871258498992,
+      "p_sign_flip": 0.02734375,
+      "positive": 7,
+      "negative": 2,
+      "positive_share": 0.7777777777777778,
+      "days": 2,
+      "day_ci95_low": 5056.0859863712785,
+      "day_ci95_high": 5115.402581477814,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5115.402581477814,
+       "2019-07-30": 5056.0859863712785
+      },
+      "day_mean_t_ci95_low": 4708.8998830863375,
+      "day_mean_t_ci95_high": 5462.588684762756,
+      "median": 5195.3336282067485,
+      "weighted_mean": 3947.721941142487,
+      "mean_of_day_means": 5085.744283924547,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 9,
+      "mean": 5315.607452660878,
+      "t_ci95_low": 1645.5149308464702,
+      "t_ci95_high": 8985.699974475287,
+      "p_sign_flip": 0.015625,
+      "positive": 7,
+      "negative": 2,
+      "positive_share": 0.7777777777777778,
+      "days": 2,
+      "day_ci95_low": 5232.55779841247,
+      "day_ci95_high": 5382.047176059605,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5232.55779841247,
+       "2019-07-30": 5382.047176059606
+      },
+      "day_mean_t_ci95_low": 4357.581168102121,
+      "day_mean_t_ci95_high": 6257.023806369955,
+      "median": 4889.70365221787,
+      "weighted_mean": 3821.8094045972584,
+      "mean_of_day_means": 5307.302487236038,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 9,
+      "mean": 4994.430630274689,
+      "t_ci95_low": 869.1569873398175,
+      "t_ci95_high": 9119.704273209562,
+      "p_sign_flip": 0.02734375,
+      "positive": 7,
+      "negative": 2,
+      "positive_share": 0.7777777777777778,
+      "days": 2,
+      "day_ci95_low": 4991.308658436055,
+      "day_ci95_high": 4998.3330950729805,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 4998.3330950729805,
+       "2019-07-30": 4991.308658436056
+      },
+      "day_mean_t_ci95_low": 4950.193911721995,
+      "day_mean_t_ci95_high": 5039.447841787041,
+      "median": 5195.3336282067485,
+      "weighted_mean": 3943.607867509322,
+      "mean_of_day_means": 4994.820876754518,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 9,
+      "mean": 5277.60866764349,
+      "t_ci95_low": 1653.6588642571687,
+      "t_ci95_high": 8901.55847102981,
+      "p_sign_flip": 0.015625,
+      "positive": 7,
+      "negative": 2,
+      "positive_share": 0.7777777777777778,
+      "days": 2,
+      "day_ci95_low": 5126.817617143588,
+      "day_ci95_high": 5398.24150804341,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5126.817617143588,
+       "2019-07-30": 5398.241508043411
+      },
+      "day_mean_t_ci95_low": 3538.1457985623565,
+      "day_mean_t_ci95_high": 6986.913326624643,
+      "median": 4889.70365221787,
+      "weighted_mean": 3819.708601039898,
+      "mean_of_day_means": 5262.5295625935,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 9,
+      "mean": -1290.8331203166283,
+      "t_ci95_low": -3500.537195256309,
+      "t_ci95_high": 918.8709546230523,
+      "p_sign_flip": 0.36328125,
+      "positive": 5,
+      "negative": 4,
+      "positive_share": 0.5555555555555556,
+      "days": 2,
+      "day_ci95_low": -1514.13162557147,
+      "day_ci95_high": -1112.1943161127551,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1514.13162557147,
+       "2019-07-30": -1112.1943161127551
+      },
+      "day_mean_t_ci95_low": -3866.7118433869246,
+      "day_mean_t_ci95_high": 1240.3859017026991,
+      "median": 52.72973379455556,
+      "weighted_mean": -1632.339682428529,
+      "mean_of_day_means": -1313.1629708421126,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 9,
+      "mean": -791.4589861408153,
+      "t_ci95_low": -2306.714610421217,
+      "t_ci95_high": 723.7966381395861,
+      "p_sign_flip": 0.37890625,
+      "positive": 4,
+      "negative": 5,
+      "positive_share": 0.4444444444444444,
+      "days": 2,
+      "day_ci95_low": -1172.4317731814426,
+      "day_ci95_high": -486.68075650831327,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1172.4317731814426,
+       "2019-07-30": -486.68075650831327
+      },
+      "day_mean_t_ci95_low": -5186.202672789229,
+      "day_mean_t_ci95_high": 3527.0901430994736,
+      "median": -97.04221894943544,
+      "weighted_mean": -1056.8700652999773,
+      "mean_of_day_means": -829.5562648448779,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 9,
+      "mean": -1282.3704402606902,
+      "t_ci95_low": -3495.8465947306804,
+      "t_ci95_high": 931.1057142092998,
+      "p_sign_flip": 0.3671875,
+      "positive": 5,
+      "negative": 4,
+      "positive_share": 0.5555555555555556,
+      "days": 2,
+      "day_ci95_low": -1499.1391784415607,
+      "day_ci95_high": -1108.9554497159938,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1499.139178441561,
+       "2019-07-30": -1108.9554497159938
+      },
+      "day_mean_t_ci95_low": -3782.924485034322,
+      "day_mean_t_ci95_high": 1174.829856876767,
+      "median": 52.72973379455556,
+      "weighted_mean": -1631.9221477215035,
+      "mean_of_day_means": -1304.0473140787774,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 9,
+      "mean": -750.8383393188645,
+      "t_ci95_low": -2278.48004791649,
+      "t_ci95_high": 776.8033692787609,
+      "p_sign_flip": 0.41796875,
+      "positive": 4,
+      "negative": 5,
+      "positive_share": 0.4444444444444444,
+      "days": 2,
+      "day_ci95_low": -1092.3713502207174,
+      "day_ci95_high": -477.61193059738207,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1092.3713502207177,
+       "2019-07-30": -477.61193059738207
+      },
+      "day_mean_t_ci95_low": -4690.621165022055,
+      "day_mean_t_ci95_high": 3120.6378842039553,
+      "median": -4.833836858005952,
+      "weighted_mean": -1054.8182804922883,
+      "mean_of_day_means": -784.9916404090499,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 9,
+      "mean": -1326.779553416548,
+      "t_ci95_low": -3526.139063259605,
+      "t_ci95_high": 872.5799564265089,
+      "p_sign_flip": 0.33984375,
+      "positive": 5,
+      "negative": 4,
+      "positive_share": 0.5555555555555556,
+      "days": 2,
+      "day_ci95_low": -1565.8272772326006,
+      "day_ci95_high": -1135.5413743637052,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1565.8272772326006,
+       "2019-07-30": -1135.5413743637055
+      },
+      "day_mean_t_ci95_low": -4084.334714269125,
+      "day_mean_t_ci95_high": 1382.9660626728187,
+      "median": 33.17040156414498,
+      "weighted_mean": -1695.1821571751195,
+      "mean_of_day_means": -1350.6843257981532,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 9,
+      "mean": -823.5621768454569,
+      "t_ci95_low": -2329.9138651624185,
+      "t_ci95_high": 682.7895114715047,
+      "p_sign_flip": 0.35546875,
+      "positive": 4,
+      "negative": 5,
+      "positive_share": 0.4444444444444444,
+      "days": 2,
+      "day_ci95_low": -1220.064967111697,
+      "day_ci95_high": -506.3599446324647,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1220.0649671116967,
+       "2019-07-30": -506.3599446324646
+      },
+      "day_mean_t_ci95_low": -5397.453524300709,
+      "day_mean_t_ci95_high": 3671.028612556548,
+      "median": -187.49912336068445,
+      "weighted_mean": -1114.614590080706,
+      "mean_of_day_means": -863.2124558720807,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 9,
+      "mean": -1318.3168733606096,
+      "t_ci95_low": -3521.5372744642445,
+      "t_ci95_high": 884.903527743025,
+      "p_sign_flip": 0.34375,
+      "positive": 5,
+      "negative": 4,
+      "positive_share": 0.5555555555555556,
+      "days": 2,
+      "day_ci95_low": -1550.8348301026913,
+      "day_ci95_high": -1132.3025079669442,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1550.8348301026913,
+       "2019-07-30": -1132.3025079669442
+      },
+      "day_mean_t_ci95_low": -4000.547355916522,
+      "day_mean_t_ci95_high": 1317.4100178468864,
+      "median": 33.17040156414498,
+      "weighted_mean": -1694.764622468094,
+      "mean_of_day_means": -1341.5686690348177,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 9,
+      "mean": -782.9415300235061,
+      "t_ci95_low": -2302.204949565106,
+      "t_ci95_high": 736.3218895180936,
+      "p_sign_flip": 0.3984375,
+      "positive": 4,
+      "negative": 5,
+      "positive_share": 0.4444444444444444,
+      "days": 2,
+      "day_ci95_low": -1140.0045441509717,
+      "day_ci95_high": -497.29111872153345,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1140.0045441509717,
+       "2019-07-30": -497.29111872153345
+      },
+      "day_mean_t_ci95_low": -4901.872016533535,
+      "day_mean_t_ci95_high": 3264.57635366103,
+      "median": -12.386706948640494,
+      "weighted_mean": -1112.562805273017,
+      "mean_of_day_means": -818.6478314362525,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 9,
+     "mean": -3502.358791752312,
+     "t_ci95_low": -6145.211565133757,
+     "t_ci95_high": -859.5060183708661,
+     "p_sign_flip": 0.00390625,
+     "positive": 0,
+     "negative": 9,
+     "positive_share": 0.0,
+     "days": 2,
+     "day_ci95_low": -4418.919175833415,
+     "day_ci95_high": -2356.6583116509337,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": -2356.6583116509337,
+      "2019-07-30": -4418.919175833415
+     },
+     "day_mean_t_ci95_low": -16489.543123593714,
+     "day_mean_t_ci95_high": 9713.965636109364,
+     "median": -2778.677244698451,
+     "weighted_mean": -3198.7845976085855,
+     "mean_of_day_means": -3387.788743742174,
+     "positive_days": 0,
+     "positive_day_share": 0.0
+    },
+    "short": {
+     "n": 9,
+     "mean": 111.26609706322212,
+     "t_ci95_low": -342.78986401310743,
+     "t_ci95_high": 565.3220581395517,
+     "p_sign_flip": 0.6484375,
+     "positive": 7,
+     "negative": 2,
+     "positive_share": 0.7777777777777778,
+     "days": 2,
+     "day_ci95_low": -150.6337867472061,
+     "day_ci95_high": 438.6409518262574,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 438.6409518262574,
+      "2019-07-30": -150.6337867472061
+     },
+     "day_mean_t_ci95_low": -3599.7191545455876,
+     "day_mean_t_ci95_high": 3887.726319624639,
+     "median": 266.00616634080313,
+     "weighted_mean": 345.2928870292887,
+     "mean_of_day_means": 144.00358253952564,
+     "positive_days": 1,
+     "positive_day_share": 0.5
+    },
+    "short_k0.5": {
+     "n": 9,
+     "mean": 174.97211538415647,
+     "t_ci95_low": -308.32025982757557,
+     "t_ci95_high": 658.2644905958884,
+     "p_sign_flip": 0.44921875,
+     "positive": 7,
+     "negative": 2,
+     "positive_share": 0.7777777777777778,
+     "days": 2,
+     "day_ci95_low": -111.92142723823422,
+     "day_ci95_high": 533.5890436621448,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 533.5890436621448,
+      "2019-07-30": -111.92142723823424
+     },
+     "day_mean_t_ci95_low": -3890.16029309041,
+     "day_mean_t_ci95_high": 4311.827909514321,
+     "median": 312.6785982854565,
+     "weighted_mean": 457.38344916930726,
+     "mean_of_day_means": 210.8338082119553,
+     "positive_days": 1,
+     "positive_day_share": 0.5
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.42683181425140737,
+    "saving_tree_int8_zero": 0.4589999848981397,
+    "saving_teacher_zero_guard": 0.4292757096433072,
+    "saving_tree_int8_zero_guard": 0.46071203673739775
+   },
+   "guard_fail_share": 0.004941472901402937
+  },
+  "primary_no_cetx": {
+   "symbol_days": 8,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 8,
+      "mean": 5291.618668584593,
+      "t_ci95_low": 423.63493861135885,
+      "t_ci95_high": 10159.602398557829,
+      "p_sign_flip": 0.046875,
+      "positive": 6,
+      "negative": 2,
+      "positive_share": 0.75,
+      "days": 2,
+      "day_ci95_low": 5115.402581477814,
+      "day_ci95_high": 5467.834755691372,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5115.402581477814,
+       "2019-07-30": 5467.834755691372
+      },
+      "day_mean_t_ci95_low": 3052.580987998272,
+      "day_mean_t_ci95_high": 7530.656349170915,
+      "median": 6614.800969615481,
+      "weighted_mean": 3948.137165583335,
+      "mean_of_day_means": 5291.618668584593,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 8,
+      "mean": 5553.922020607125,
+      "t_ci95_low": 1334.7513307656527,
+      "t_ci95_high": 9773.092710448596,
+      "p_sign_flip": 0.03125,
+      "positive": 6,
+      "negative": 2,
+      "positive_share": 0.75,
+      "days": 2,
+      "day_ci95_low": 5232.55779841247,
+      "day_ci95_high": 5875.28624280178,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5232.55779841247,
+       "2019-07-30": 5875.28624280178
+      },
+      "day_mean_t_ci95_low": 1470.6024185203173,
+      "day_mean_t_ci95_high": 9637.241622693933,
+      "median": 5890.9544461962705,
+      "weighted_mean": 3822.127564518107,
+      "mean_of_day_means": 5553.922020607125,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 8,
+      "mean": 5192.598095422662,
+      "t_ci95_low": 425.5892186501678,
+      "t_ci95_high": 9959.606972195155,
+      "p_sign_flip": 0.046875,
+      "positive": 6,
+      "negative": 2,
+      "positive_share": 0.75,
+      "days": 2,
+      "day_ci95_low": 4998.3330950729805,
+      "day_ci95_high": 5386.8630957723435,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 4998.3330950729805,
+       "2019-07-30": 5386.8630957723435
+      },
+      "day_mean_t_ci95_low": 2724.2272279065674,
+      "day_mean_t_ci95_high": 7660.968962938756,
+      "median": 6614.800969615481,
+      "weighted_mean": 3944.019920458328,
+      "mean_of_day_means": 5192.598095422662,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 8,
+      "mean": 5511.1733874625625,
+      "t_ci95_low": 1344.3394137465511,
+      "t_ci95_high": 9678.007361178574,
+      "p_sign_flip": 0.03125,
+      "positive": 6,
+      "negative": 2,
+      "positive_share": 0.75,
+      "days": 2,
+      "day_ci95_low": 5126.817617143588,
+      "day_ci95_high": 5895.529157781537,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 5126.817617143588,
+       "2019-07-30": 5895.529157781537
+      },
+      "day_mean_t_ci95_low": 627.4702782595496,
+      "day_mean_t_ci95_high": 10394.876496665576,
+      "median": 5890.9544461962705,
+      "weighted_mean": 3820.0251414755508,
+      "mean_of_day_means": 5511.1733874625625,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 8,
+      "mean": -1594.8008967198434,
+      "t_ci95_low": -4031.370103679848,
+      "t_ci95_high": 841.7683102401611,
+      "p_sign_flip": 0.2265625,
+      "positive": 4,
+      "negative": 4,
+      "positive_share": 0.5,
+      "days": 2,
+      "day_ci95_low": -1675.4701678682165,
+      "day_ci95_high": -1514.13162557147,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1514.13162557147,
+       "2019-07-30": -1675.4701678682165
+      },
+      "day_mean_t_ci95_low": -2619.8011718490616,
+      "day_mean_t_ci95_high": -569.8006215906255,
+      "median": -165.3105661625441,
+      "weighted_mean": -1634.4775478739248,
+      "mean_of_day_means": -1594.8008967198434,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 8,
+      "mean": -1033.0049957720535,
+      "t_ci95_low": -2671.46521554042,
+      "t_ci95_high": 605.4552239963132,
+      "p_sign_flip": 0.2578125,
+      "positive": 3,
+      "negative": 5,
+      "positive_share": 0.375,
+      "days": 2,
+      "day_ci95_low": -1172.4317731814426,
+      "day_ci95_high": -893.5782183626643,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1172.4317731814426,
+       "2019-07-30": -893.5782183626642
+      },
+      "day_mean_t_ci95_low": -2804.5901752408045,
+      "day_mean_t_ci95_high": 738.5801836966978,
+      "median": -211.05887382517088,
+      "weighted_mean": -1058.5643078648143,
+      "mean_of_day_means": -1033.0049957720535,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 8,
+      "mean": -1585.280381656913,
+      "t_ci95_low": -4027.4189474907594,
+      "t_ci95_high": 856.8581841769333,
+      "p_sign_flip": 0.234375,
+      "positive": 4,
+      "negative": 4,
+      "positive_share": 0.5,
+      "days": 2,
+      "day_ci95_low": -1671.4215848722652,
+      "day_ci95_high": -1499.1391784415607,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1499.139178441561,
+       "2019-07-30": -1671.4215848722652
+      },
+      "day_mean_t_ci95_low": -2679.8081459316036,
+      "day_mean_t_ci95_high": -490.7526173822225,
+      "median": -165.3105661625441,
+      "weighted_mean": -1634.0596912942167,
+      "mean_of_day_means": -1585.280381656913,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 8,
+      "mean": -987.3067680973588,
+      "t_ci95_low": -2646.509514055625,
+      "t_ci95_high": 671.8959778609074,
+      "p_sign_flip": 0.3359375,
+      "positive": 3,
+      "negative": 5,
+      "positive_share": 0.375,
+      "days": 2,
+      "day_ci95_low": -1092.3713502207174,
+      "day_ci95_high": -882.2421859740003,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1092.3713502207177,
+       "2019-07-30": -882.2421859740002
+      },
+      "day_mean_t_ci95_low": -2322.2788590773907,
+      "day_mean_t_ci95_high": 347.66532288267297,
+      "median": -50.938027903720695,
+      "weighted_mean": -1056.5109413599173,
+      "mean_of_day_means": -987.3067680973589,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 8,
+      "mean": -1635.2406339572526,
+      "t_ci95_low": -4055.0394001018035,
+      "t_ci95_high": 784.5581321872983,
+      "p_sign_flip": 0.1875,
+      "positive": 4,
+      "negative": 4,
+      "positive_share": 0.5,
+      "days": 2,
+      "day_ci95_low": -1704.6539906819044,
+      "day_ci95_high": -1565.8272772326006,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1565.8272772326006,
+       "2019-07-30": -1704.6539906819044
+      },
+      "day_mean_t_ci95_low": -2517.2209559258054,
+      "day_mean_t_ci95_high": -753.2603119887,
+      "median": -223.57013970463765,
+      "weighted_mean": -1697.3684671584,
+      "mean_of_day_means": -1635.2406339572526,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 8,
+      "mean": -1069.1210853147752,
+      "t_ci95_low": -2692.120593437245,
+      "t_ci95_high": 553.8784228076947,
+      "p_sign_flip": 0.2109375,
+      "positive": 3,
+      "negative": 5,
+      "positive_share": 0.375,
+      "days": 2,
+      "day_ci95_low": -1220.064967111697,
+      "day_ci95_high": -918.1772035178535,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1220.0649671116967,
+       "2019-07-30": -918.1772035178534
+      },
+      "day_mean_t_ci95_low": -2987.044951099408,
+      "day_mean_t_ci95_high": 848.8027804698581,
+      "median": -260.06376107611266,
+      "weighted_mean": -1116.3533472326856,
+      "mean_of_day_means": -1069.121085314775,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 8,
+      "mean": -1625.7201188943222,
+      "t_ci95_low": -4051.2281545988935,
+      "t_ci95_high": 799.787916810249,
+      "p_sign_flip": 0.1953125,
+      "positive": 4,
+      "negative": 4,
+      "positive_share": 0.5,
+      "days": 2,
+      "day_ci95_low": -1700.605407685953,
+      "day_ci95_high": -1550.8348301026913,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1550.8348301026913,
+       "2019-07-30": -1700.6054076859527
+      },
+      "day_mean_t_ci95_low": -2577.2279300083474,
+      "day_mean_t_ci95_high": -674.2123077802966,
+      "median": -223.57013970463765,
+      "weighted_mean": -1696.950610578692,
+      "mean_of_day_means": -1625.720118894322,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 8,
+      "mean": -1023.4228576400806,
+      "t_ci95_low": -2668.0148821347993,
+      "t_ci95_high": 621.1691668546382,
+      "p_sign_flip": 0.296875,
+      "positive": 3,
+      "negative": 5,
+      "positive_share": 0.375,
+      "days": 2,
+      "day_ci95_low": -1140.0045441509717,
+      "day_ci95_high": -906.8411711291894,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -1140.0045441509717,
+       "2019-07-30": -906.8411711291894
+      },
+      "day_mean_t_ci95_low": -2504.733634935995,
+      "day_mean_t_ci95_high": 457.88791965583346,
+      "median": -99.94291515466247,
+      "weighted_mean": -1114.2999807277888,
+      "mean_of_day_means": -1023.4228576400806,
+      "positive_days": 0,
+      "positive_day_share": 0.0
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 8,
+     "mean": -3656.0627316304417,
+     "t_ci95_low": -6701.193967622188,
+     "t_ci95_high": -610.9314956386947,
+     "p_sign_flip": 0.0078125,
+     "positive": 0,
+     "negative": 8,
+     "positive_share": 0.0,
+     "days": 2,
+     "day_ci95_low": -4955.46715160995,
+     "day_ci95_high": -2356.6583116509337,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": -2356.6583116509337,
+      "2019-07-30": -4955.46715160995
+     },
+     "day_mean_t_ci95_low": -20166.561326980347,
+     "day_mean_t_ci95_high": 12854.435863719464,
+     "median": -2978.7942649626466,
+     "weighted_mean": -3199.49848450339,
+     "mean_of_day_means": -3656.0627316304417,
+     "positive_days": 0,
+     "positive_day_share": 0.0
+    },
+    "short": {
+     "n": 8,
+     "mean": 296.19708646885215,
+     "t_ci95_low": 114.92560396328568,
+     "t_ci95_high": 477.46856897441864,
+     "p_sign_flip": 0.015625,
+     "positive": 7,
+     "negative": 1,
+     "positive_share": 0.875,
+     "days": 2,
+     "day_ci95_low": 153.75322111144695,
+     "day_ci95_high": 438.6409518262574,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 438.6409518262574,
+      "2019-07-30": 153.75322111144695
+     },
+     "day_mean_t_ci95_low": -1513.7238301744353,
+     "day_mean_t_ci95_high": 2106.1180031121394,
+     "median": 305.61934754548054,
+     "weighted_mean": 346.6137848870824,
+     "mean_of_day_means": 296.19708646885215,
+     "positive_days": 2,
+     "positive_day_share": 1.0
+    },
+    "short_k0.5": {
+     "n": 8,
+     "mean": 367.8663570799033,
+     "t_ci95_low": 148.1428301390633,
+     "t_ci95_high": 587.5898840207433,
+     "p_sign_flip": 0.015625,
+     "positive": 7,
+     "negative": 1,
+     "positive_share": 0.875,
+     "days": 2,
+     "day_ci95_low": 202.14367049766176,
+     "day_ci95_high": 533.5890436621448,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 533.5890436621448,
+      "2019-07-30": 202.14367049766176
+     },
+     "day_mean_t_ci95_low": -1737.8400280629623,
+     "day_mean_t_ci95_high": 2473.572742222769,
+     "median": 386.9313628353859,
+     "weighted_mean": 458.79075634668953,
+     "mean_of_day_means": 367.8663570799033,
+     "positive_days": 2,
+     "positive_day_share": 1.0
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.4567482910328332,
+    "saving_tree_int8_zero": 0.4744715739194981,
+    "saving_teacher_zero_guard": 0.4594976733487206,
+    "saving_tree_int8_zero_guard": 0.4763976322386634
+   },
+   "guard_fail_share": 0.005559157014078305
+  },
+  "all": {
+   "symbol_days": 38,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 38,
+      "mean": 105325.37485993329,
+      "t_ci95_low": 42704.43948920447,
+      "t_ci95_high": 167946.31023066211,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 36,
+      "negative": 2,
+      "positive_share": 0.9473684210526315,
+      "days": 2,
+      "day_ci95_low": 105295.80909405659,
+      "day_ci95_high": 105351.98404922229,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 105295.80909405659,
+       "2019-07-30": 105351.98404922229
+      },
+      "day_mean_t_ci95_low": 104967.01133094904,
+      "day_mean_t_ci95_high": 105680.78181232982,
+      "median": 25361.387939453125,
+      "weighted_mean": 63391.75776367746,
+      "mean_of_day_means": 105323.89657163943,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 38,
+      "mean": 103060.01119846833,
+      "t_ci95_low": 40487.08182716337,
+      "t_ci95_high": 165632.9405697733,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 36,
+      "negative": 2,
+      "positive_share": 0.9473684210526315,
+      "days": 2,
+      "day_ci95_low": 101447.2557625147,
+      "day_ci95_high": 104851.96168286123,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 104851.96168286126,
+       "2019-07-30": 101447.25576251469
+      },
+      "day_mean_t_ci95_low": 81519.16347749319,
+      "day_mean_t_ci95_high": 124780.05396788276,
+      "median": 22124.28744582065,
+      "weighted_mean": 62290.892818298795,
+      "mean_of_day_means": 103149.60872268798,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 38,
+      "mean": 105299.33208301761,
+      "t_ci95_low": 42674.148494066205,
+      "t_ci95_high": 167924.515671969,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 36,
+      "negative": 2,
+      "positive_share": 0.9473684210526315,
+      "days": 2,
+      "day_ci95_low": 105269.79365263329,
+      "day_ci95_high": 105325.91667036348,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 105269.79365263329,
+       "2019-07-30": 105325.91667036348
+      },
+      "day_mean_t_ci95_low": 104941.2998846525,
+      "day_mean_t_ci95_high": 105654.41043834428,
+      "median": 25262.657470703125,
+      "weighted_mean": 63388.46850101943,
+      "mean_of_day_means": 105297.85516149839,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 38,
+      "mean": 103045.25569801887,
+      "t_ci95_low": 40470.02231901967,
+      "t_ci95_high": 165620.48907701805,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 36,
+      "negative": 2,
+      "positive_share": 0.9473684210526315,
+      "days": 2,
+      "day_ci95_low": 101440.3683479145,
+      "day_ci95_high": 104828.46386480148,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": 104828.46386480151,
+       "2019-07-30": 101440.36834791451
+      },
+      "day_mean_t_ci95_low": 81609.49845471716,
+      "day_mean_t_ci95_high": 124659.33375799886,
+      "median": 22014.92746985911,
+      "weighted_mean": 62287.76670070899,
+      "mean_of_day_means": 103134.41610635801,
+      "positive_days": 2,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 38,
+      "mean": -84.6240508800842,
+      "t_ci95_low": -621.799921001301,
+      "t_ci95_high": 452.5518192411326,
+      "p_sign_flip": 0.7469625303746963,
+      "positive": 26,
+      "negative": 12,
+      "positive_share": 0.6842105263157895,
+      "days": 2,
+      "day_ci95_low": -328.01212185628657,
+      "day_ci95_high": 134.42521299849795,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -328.01212185628657,
+       "2019-07-30": 134.42521299849793
+      },
+      "day_mean_t_ci95_low": -3034.705181586818,
+      "day_mean_t_ci95_high": 2841.1182727290297,
+      "median": 130.30894429389778,
+      "weighted_mean": -198.44744885356025,
+      "mean_of_day_means": -96.79345442889432,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_tree_int8_zero": {
+      "n": 38,
+      "mean": 100.42191213731553,
+      "t_ci95_low": -317.022607732837,
+      "t_ci95_high": 517.8664320074681,
+      "p_sign_flip": 0.6426235737642624,
+      "positive": 27,
+      "negative": 11,
+      "positive_share": 0.7105263157894737,
+      "days": 2,
+      "day_ci95_low": -206.94681567238092,
+      "day_ci95_high": 377.0537671660424,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -206.94681567238098,
+       "2019-07-30": 377.05376716604246
+      },
+      "day_mean_t_ci95_low": -3625.1620100483374,
+      "day_mean_t_ci95_high": 3795.268961541999,
+      "median": 170.97518044384623,
+      "weighted_mean": -38.32803035051303,
+      "mean_of_day_means": 85.05347574683074,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_teacher_zero_guard": {
+      "n": 38,
+      "mean": -92.40314854396124,
+      "t_ci95_low": -625.4829768609632,
+      "t_ci95_high": 440.67667977304063,
+      "p_sign_flip": 0.7220427795722043,
+      "positive": 26,
+      "negative": 12,
+      "positive_share": 0.6842105263157895,
+      "days": 2,
+      "day_ci95_low": -324.680466938529,
+      "day_ci95_high": 116.64643801114975,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -324.6804669385289,
+       "2019-07-30": 116.64643801114974
+      },
+      "day_mean_t_ci95_low": -2907.812019400145,
+      "day_mean_t_ci95_high": 2699.777990472766,
+      "median": 135.8897379912664,
+      "weighted_mean": -202.92112627243935,
+      "mean_of_day_means": -104.01701446368959,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 38,
+      "mean": 100.12988921862775,
+      "t_ci95_low": -311.51000452139243,
+      "t_ci95_high": 511.7697829586479,
+      "p_sign_flip": 0.6441535584644154,
+      "positive": 27,
+      "negative": 11,
+      "positive_share": 0.7105263157894737,
+      "days": 2,
+      "day_ci95_low": -189.1556105699976,
+      "day_ci95_high": 360.4868390283906,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -189.1556105699976,
+       "2019-07-30": 360.48683902839065
+      },
+      "day_mean_t_ci95_low": -3406.2691339156445,
+      "day_mean_t_ci95_high": 3577.600362374037,
+      "median": 170.97518044384623,
+      "weighted_mean": -42.517816916207956,
+      "mean_of_day_means": 85.66561422919652,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 38,
+      "mean": -160.2924996052369,
+      "t_ci95_low": -695.4246983707085,
+      "t_ci95_high": 374.83969916023466,
+      "p_sign_flip": 0.5548644513554865,
+      "positive": 25,
+      "negative": 13,
+      "positive_share": 0.6578947368421053,
+      "days": 2,
+      "day_ci95_low": -433.63349722485367,
+      "day_ci95_high": 85.71439825241816,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -433.63349722485367,
+       "2019-07-30": 85.7143982524182
+      },
+      "day_mean_t_ci95_low": -3473.4298941040447,
+      "day_mean_t_ci95_high": 3125.510795131609,
+      "median": 65.42451309363167,
+      "weighted_mean": -289.9362535993305,
+      "mean_of_day_means": -173.95954948621772,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_tree_int8_zero": {
+      "n": 38,
+      "mean": 26.61288002116459,
+      "t_ci95_low": -390.9117994919554,
+      "t_ci95_high": 444.13755953428455,
+      "p_sign_flip": 0.9013009869901301,
+      "positive": 27,
+      "negative": 11,
+      "positive_share": 0.7105263157894737,
+      "days": 2,
+      "day_ci95_low": -310.4662221430395,
+      "day_ci95_high": 329.9840719689481,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -310.4662221430394,
+       "2019-07-30": 329.9840719689481
+      },
+      "day_mean_t_ci95_low": -4059.087355252139,
+      "day_mean_t_ci95_high": 4078.605205078047,
+      "median": 110.43130876509697,
+      "weighted_mean": -127.35712363262311,
+      "mean_of_day_means": 9.75892491295437,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_teacher_zero_guard": {
+      "n": 38,
+      "mean": -168.03206032579408,
+      "t_ci95_low": -698.9909281311282,
+      "t_ci95_high": 362.92680747954,
+      "p_sign_flip": 0.5327846721532785,
+      "positive": 25,
+      "negative": 13,
+      "positive_share": 0.6578947368421053,
+      "days": 2,
+      "day_ci95_low": -430.3018423070961,
+      "day_ci95_high": 68.01074345737769,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -430.301842307096,
+       "2019-07-30": 68.01074345737773
+      },
+      "day_mean_t_ci95_low": -3346.976418092858,
+      "day_mean_t_ci95_high": 2984.685319243139,
+      "median": 71.33936271820698,
+      "weighted_mean": -294.3914965472236,
+      "mean_of_day_means": -181.14554942485915,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 38,
+      "mean": 26.34062557413672,
+      "t_ci95_low": -385.4315721836829,
+      "t_ci95_high": 438.1128233319563,
+      "p_sign_flip": 0.905980940190598,
+      "positive": 27,
+      "negative": 11,
+      "positive_share": 0.7105263157894737,
+      "days": 2,
+      "day_ci95_low": -292.6750170406561,
+      "day_ci95_high": 313.45470392745017,
+      "day_resamples": 10000,
+      "day_means": {
+       "2019-03-27": -292.67501704065603,
+       "2019-07-30": 313.45470392745017
+      },
+      "day_mean_t_ci95_low": -3840.41432220719,
+      "day_mean_t_ci95_high": 3861.1940090939843,
+      "median": 110.43130876509697,
+      "weighted_mean": -131.53769296282505,
+      "mean_of_day_means": 10.38984344339707,
+      "positive_days": 1,
+      "positive_day_share": 0.5
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 38,
+     "mean": -110441.29421703488,
+     "t_ci95_low": -179923.02736178343,
+     "t_ci95_high": -40959.56107228632,
+     "p_sign_flip": 9.99990000099999e-06,
+     "positive": 1,
+     "negative": 37,
+     "positive_share": 0.02631578947368421,
+     "days": 2,
+     "day_ci95_low": -116585.97183539656,
+     "day_ci95_high": -104911.08436050937,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": -116585.97183539656,
+      "2019-07-30": -104911.08436050934
+     },
+     "day_mean_t_ci95_low": -184920.283361812,
+     "day_mean_t_ci95_high": -36576.77283409388,
+     "median": -19639.484517859935,
+     "weighted_mean": -68750.21061383102,
+     "mean_of_day_means": -110748.52809795295,
+     "positive_days": 0,
+     "positive_day_share": 0.0
+    },
+    "short": {
+     "n": 38,
+     "mean": 251.1139232336544,
+     "t_ci95_low": 2.051633101111264,
+     "t_ci95_high": 500.17621336619754,
+     "p_sign_flip": 0.04728952710472895,
+     "positive": 32,
+     "negative": 6,
+     "positive_share": 0.8421052631578947,
+     "days": 2,
+     "day_ci95_low": -47.45832940830847,
+     "day_ci95_high": 582.8608706136132,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 582.8608706136132,
+      "2019-07-30": -47.45832940830847
+     },
+     "day_mean_t_ci95_low": -3736.7811317075293,
+     "day_mean_t_ci95_high": 4272.183672912834,
+     "median": 350.96943443687803,
+     "weighted_mean": 459.8710140065111,
+     "mean_of_day_means": 267.70127060265236,
+     "positive_days": 1,
+     "positive_day_share": 0.5
+    },
+    "short_k0.5": {
+     "n": 38,
+     "mean": 375.00793555888305,
+     "t_ci95_low": 108.77096292225559,
+     "t_ci95_high": 641.2449081955106,
+     "p_sign_flip": 0.006999930000699993,
+     "positive": 33,
+     "negative": 5,
+     "positive_share": 0.868421052631579,
+     "days": 2,
+     "day_ci95_low": 39.64296981828342,
+     "day_ci95_high": 747.6356752706605,
+     "day_resamples": 10000,
+     "day_means": {
+      "2019-03-27": 747.6356752706606,
+      "2019-07-30": 39.6429698182834
+     },
+     "day_mean_t_ci95_low": -4104.31081105358,
+     "day_mean_t_ci95_high": 4891.589456142524,
+     "median": 450.1905271267375,
+     "weighted_mean": 609.9951701686017,
+     "mean_of_day_means": 393.639322544472,
+     "positive_days": 2,
+     "positive_day_share": 1.0
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.37943438072693725,
+    "saving_tree_int8_zero": 0.3986961611122537,
+    "saving_teacher_zero_guard": 0.380673465010039,
+    "saving_tree_int8_zero_guard": 0.3997421455559646
+   },
+   "guard_fail_share": 0.0031630107883889548
+  }
+ },
+ "preregistration": "T76",
+ "model_pin": "frozen-t65",
+ "routed_takes": true,
+ "verdicts": {
+  "primary": {
+   "mean_of_day_means": -1350.6843257981532,
+   "days": 2,
+   "expected_days": 2,
+   "positive_days": 0,
+   "status": "refuted",
+   "failing": [
+    "mean of the day means <= 0"
+   ],
+   "policy": "saving_teacher_zero",
+   "scenario": "short_k0.5"
+  },
+  "secondary_guard": {
+   "mean_of_day_means": -1341.5686690348177,
+   "days": 2,
+   "expected_days": 2,
+   "positive_days": 0,
+   "status": "refuted",
+   "failing": [
+    "mean of the day means <= 0"
+   ],
+   "policy": "saving_teacher_zero_guard",
+   "scenario": "short_k0.5"
+  }
+ }
+}

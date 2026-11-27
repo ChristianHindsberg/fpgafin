@@ -1,0 +1,29 @@
+FPGAFIN
+Copyright 2026 Christian Hindsberg
+
+Code and RTL: Apache-2.0 (LICENSE).
+Documentation, figures and results: CC-BY-4.0 (LICENSES/CC-BY-4.0.txt).
+
+This product includes third-party software under third_party/, each under its
+own licence (details and vendored hashes in third_party/README.md):
+
+  PicoJSON 1.3.0  https://github.com/kazuho/picojson
+    Copyright 2009-2010 Cybozu Labs, Inc.; Copyright 2011-2014 Kazuho Oku
+    BSD-2-Clause, third_party/picojson/LICENSE
+
+  PicoSHA2 1.0.1  https://github.com/okdshin/PicoSHA2
+    Copyright (c) 2017 okdshin
+    MIT, third_party/picosha2/LICENSE
+
+The pin assignments in boards/nexys_a7/*.xdc are transcribed from Digilent's
+Nexys-A7-100T-Master.xdc, commit 00a34049,
+https://github.com/Digilent/digilent-xdc (MIT License, Copyright Digilent Inc.).
+
+Nasdaq TotalView-ITCH sample data is not included and is not covered by these
+licences; see docs/DATA.md.
+
+IEX DEEP+ data is not included. Aggregate results derived from it are in
+artifacts/results-snapshot/t77-iex-routed/, t78-iex-2026/ and t79-iex-11-28/.
+Data provided for free by IEX. By accessing
+or using IEX Historical Data, you agree to the IEX Historical Data Terms of
+Use (https://www.iex.io/products/market-data-connectivity/hist-terms).

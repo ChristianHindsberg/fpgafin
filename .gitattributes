@@ -1,0 +1,3 @@
+# The results snapshot is checked against SHA-256s of the original bytes
+# (provenance.json): store it exactly, never normalize line endings.
+artifacts/results-snapshot/** -text

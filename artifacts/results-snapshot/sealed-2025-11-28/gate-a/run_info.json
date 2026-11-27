@@ -1,0 +1,29 @@
+{
+ "name": "gate-a-2025-11-28",
+ "title": "Gate A metrics of the frozen itch-v1 models on extra sealed days",
+ "command": "python -m src.commands.itch_train data/itch/datasets --split results/sealed-2025-11-28/split.json --output-dir results/itch-models --evaluate-only --days 2025-11-28 --evaluation-output results/sealed-2025-11-28/gate-a/gate_a.json",
+ "git_commit": "99f32a951979fb888126a8501b24aaf1b2020b09",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "data/itch/datasets/{2025-11-28}/*.npz",
+  "results/sealed-2025-11-28/split.json",
+  "results/itch-models/{models.joblib,policy.json,report.json,mlp-int8.json,tree-int8.json}"
+ ],
+ "hypothesis": "The frozen tree and MLP keep a positive Brier skill on test_seen and test_held_out on a sealed day they were not fitted or tuned on.",
+ "how_to_analyse": {
+  "tables": {
+   "gate_a.json": "pooled and per_day test_seen / test_held_out sections, same layout as report.json of itch_train (prediction_metrics, curve, ranking)"
+  },
+  "plots": [],
+  "confirms_if": "1 - brier / brier_climatology > 0 for tree_int8 and mlp_int8 in both sections",
+  "refutes_if": "the Brier skill is not positive on the held-out symbols"
+ },
+ "evidence_label": "sealed-day evaluation on public sample data (research result, not a policy); frozen models, no refit",
+ "caveats": [
+  "Day labels come from file names, confirmed only by closing prices.",
+  "No model, shift or threshold was refit.",
+  "Not a market policy; no latency claim for our hardware."
+ ]
+}

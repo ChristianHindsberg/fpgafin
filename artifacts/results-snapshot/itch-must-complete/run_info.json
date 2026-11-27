@@ -1,0 +1,36 @@
+{
+ "name": "itch-must-complete",
+ "title": "Must-complete parent framing: saving of post-then-take against take-now",
+ "command": "python -m src.commands.itch_must_complete report --split manifests/itch-split-v1.json --models results/itch-models-canonical --output-dir results/itch-must-complete",
+ "git_commit": "1551ae8088640e1ba2bfbe79ef333b04d54a037f",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "results/itch-must-complete/components/2025-12-12/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/itch-models-canonical/{policy,mlp-int8,tree-int8}.json",
+  "results/itch-models-canonical/models.joblib"
+ ],
+ "hypothesis": "When the parent order must be done, posting first saves the spread plus fee and rebate on filled shares and pays the price drift on unfilled ones; a model that ranks candidates by Gate A score posts where the saving is larger, and the saving depends on latency less than the Gate A value does.",
+ "how_to_analyse": {
+  "tables": {
+   "saving.csv": "group, policy, latency, bound: saving per covered candidate with a 95% bootstrap band over symbol-days, and the Gate A value of the same posting decisions",
+   "report.json": "per-symbol-day lists, uncovered and rejected counts, latency_effect (fastest minus slowest latency, paired over symbol-days, both framings)"
+  },
+  "plots": [
+   "curve.png: saving per candidate against latency, seen and held-out"
+  ],
+  "confirms_if": "model top-fraction savings exceed always-post with bands apart, and latency_effect is small relative to Gate A's",
+  "refutes_if": "always-post matches or beats the model policies, or the saving decays with latency as much as the Gate A value"
+ },
+ "evidence_label": "research-model-one-week; secondary analysis of frozen decisions, not a policy and not a profitability claim",
+ "caveats": [
+  "The models were trained on the Gate A label, not on the saving; a model trained on the saving is a later card.",
+  "Fees are the assumed contract values (TAKER_FEE, MAKER_REBATE), unconfirmed for the sample dates.",
+  "Taking at the deadline assumes the far touch has room for 100 shares and no market impact; our order never changes other participants' behavior.",
+  "Uncovered orders (deadline past the close, untradable book at the deadline, or no arrival) are excluded and counted.",
+  "Latencies inside the 30 us race window are bracketed by the bounds, not resolved.",
+  "Bands resample symbol-days; held-out n = 4 on the sealed day."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nexys-a7-100t",
+  "vendor": "xilinx",
+  "family": "artix7",
+  "part": "xc7a100tcsg324-1",
+  "top_module": "fpgafin_nexys_model_uart_top",
+  "build_script": "boards/nexys_a7/build.sh",
+  "report_parser": "src.hardware.vivado_report:parse_reports",
+  "report_source_description": "Vivado routed timing and utilization reports for Nexys A7-100T (boards/nexys_a7/build.sh model)",
+  "open_synthesis": null,
+  "transport": {
+    "kind": "usb_uart",
+    "module": "boards/nexys_a7/model_packet_engine.sv"
+  },
+  "unresolved": [
+    "physical_board_revision",
+    "programming_host"
+  ]
+}

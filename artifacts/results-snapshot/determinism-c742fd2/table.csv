@@ -1,0 +1,15 @@
+scope,action,count,min,p50,p99,p999,max,unit,min_ns,p50_ns,p99_ns,p999_ns,max_ns,distinct
+fpga_posting,all,1288630,22,22,23,27,27,cycles@50MHz,440.0,440.0,460.0,540.0,540.0,22 23 24 25 27
+fpga_posting,post accepted,554,24,25,25,25,25,cycles@50MHz,480.0,500.0,500.0,500.0,500.0,24 25
+fpga_posting,skip_or_keep,1288076,22,22,23,27,27,cycles@50MHz,440.0,440.0,460.0,540.0,540.0,22 23 27
+fpga_protection,all,289722,22,23,25,29,29,cycles@50MHz,440.0,460.0,500.0,580.0,580.0,22 23 24 25 27 29
+fpga_protection,cancel accepted,69072,22,22,23,27,27,cycles@50MHz,440.0,440.0,460.0,540.0,540.0,22 23 27
+fpga_protection,move,9645,24,25,25,29,29,cycles@50MHz,480.0,500.0,500.0,580.0,580.0,24 25 29
+fpga_protection,move accepted,59088,24,24,25,29,29,cycles@50MHz,480.0,480.0,500.0,580.0,580.0,24 25 29
+fpga_protection,skip_or_keep,151917,22,22,23,27,27,cycles@50MHz,440.0,440.0,460.0,540.0,540.0,22 23 27
+cpu_model_only,tree_run1,500000,,357,459,512,4677,ns/call,,357,459,512,4677,
+cpu_model_only,mlp_run1,500000,,1004,1500,2880,6199,ns/call,,1004,1500,2880,6199,
+cpu_model_only,tree_run2,500000,,357,457,479,5393,ns/call,,357,457,479,5393,
+cpu_model_only,mlp_run2,500000,,995,1407,2456,12602,ns/call,,995,1407,2456,12602,
+cpu_model_only,tree_run3,500000,,357,455,478,4601,ns/call,,357,455,478,4601,
+cpu_model_only,mlp_run3,500000,,1001,1415,2649,5135,ns/call,,1001,1415,2649,5135,

@@ -1,0 +1,78 @@
+{
+ "schema": "itch-day-manifest-v1",
+ "trading_day": "2025-12-09",
+ "source_url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/S120925-v50.txt.gz",
+ "source_file": "S120925-v50.txt.gz",
+ "source_bytes": 7929915419,
+ "source_sha256": "b6bf2f5dbd87445e37a58951c6119908ef0ea559ca373be80a0346ab73e14d66",
+ "decompressed_bytes": 18748201114,
+ "directory_symbols": 12110,
+ "universe": "data/itch/derived/universe.json (chosen from 2025-12-08 only)",
+ "extracted": {
+  "CETX": {
+   "events": 111805,
+   "sha256": "81bf8901d221fd4b2953fd6b9b0749db3f32d7693447c9f641176328364dcbc7"
+  },
+  "WVE": {
+   "events": 578986,
+   "sha256": "35c87fdcb41ed888b950377d908d0850c593fbf9f56def78a3c0dca266317f7f"
+  },
+  "QBTS": {
+   "events": 659752,
+   "sha256": "cbcda1ed5590b400f7c56440e9105f467a34e9e68118bd4e4fc611d8b64ae4df"
+  },
+  "SOXL": {
+   "events": 2665549,
+   "sha256": "c759db77aa6857e2409906c2a7a20f5dc585ed43ea84dcd11328bf17806c1ba8"
+  },
+  "INTC": {
+   "events": 988457,
+   "sha256": "9ce67fb9121c6e13912cc37affb0ca16c2d7d4dc814482cf788ea765ea33259b"
+  },
+  "WBD": {
+   "events": 512937,
+   "sha256": "640e5e7517712c16539cf56e1fce50c19c249dd08fbac0fb25c71d11290ae77d"
+  },
+  "RGTI": {
+   "events": 1260308,
+   "sha256": "e735158828735d1d0a9c61194236f6fff6cad59ae4debd11e211cd2c70ca07be"
+  },
+  "IREN": {
+   "events": 1568048,
+   "sha256": "cd99b26068ad5798ad163bf717b688d7a00a9503453e8b54b777addaebc93f9f"
+  },
+  "TQQQ": {
+   "events": 3046773,
+   "sha256": "8c4065549cec5213c3df254b2fd337236bdb623c001bfe35ba94bf251bb7b173"
+  },
+  "SOFI": {
+   "events": 742910,
+   "sha256": "b59b826f4a1ccddc95b3dbed2cbebb18ee8aeb3880d61d5ee77091d4b540af39"
+  },
+  "BMNR": {
+   "events": 935797,
+   "sha256": "0d41cfe6c8aa72c22977b61322d71b2b734b75984c497271d58a82cc067232b2"
+  },
+  "TWG": {
+   "events": 65797,
+   "sha256": "d1a069c6d899111abaee4fae8e93685a7e429efcff5ef1a55cdd8880fc9c1327"
+  },
+  "FULC": {
+   "events": 109944,
+   "sha256": "4973a757b04853e789bca0f0be0c86257c63951f8e195f89e41da1cf3a320899"
+  },
+  "SMCI": {
+   "events": 790538,
+   "sha256": "a650e06d1156f6ab8ce3e916c3c9798033eeab7631d30527ecaf33374a997df4"
+  },
+  "RKLB": {
+   "events": 672929,
+   "sha256": "b7cdfc2f1dfffd1582c9532e4f03c0bcebf2a68f65eebd167c0e5145c3ca86b4"
+  },
+  "CIFR": {
+   "events": 897572,
+   "sha256": "aa3c50bdadf0c6acb064d84348f01e3b0c5ee846294b0d89edfb37452a48a10d"
+  }
+ },
+ "missing_symbols": []
+}

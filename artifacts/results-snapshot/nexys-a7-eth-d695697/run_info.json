@@ -1,0 +1,35 @@
+{
+ "name": "nexys-a7-eth-d695697",
+ "title": "Nexys A7 board run, eth at 50 MHz (RTL d695697)",
+ "command": "python boards/nexys_a7/check_eth_model.py --board 192.168.1.128 --itch data/itch/derived/2025-12-12/QBTS.npz --minutes 15 --output results/nexys-a7-eth/host-transcript.json",
+ "git_commit": "d695697deb7ca39ce8bff7ff417d24edb0dc6d8e",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "Vivado 2025.2 build on the lab machine; board: Nexys A7-100T",
+ "inputs": [
+  "manifest.json (build provenance, input hashes)",
+  "host-transcript*.json",
+  "replays*/ transcripts"
+ ],
+ "hypothesis": "The on-chip ITCH path (parser, book, features, model, same-cycle action, risk gate) reproduces the Python decisions bit-exactly on the board at 50 MHz with a bounded last-byte-to-verdict latency of about 22-29 cycles. Tested on every symbol-day that fits on chip (37) in posting mode and 8 in protection mode.",
+ "how_to_analyse": {
+  "tables": {
+   "board_runs.csv (export)": "one row per transcript: golden vectors per core, decisions expected/received/bit_exact, gaps, latency p50/p99/max cycles",
+   "board_latency.csv (export)": "last-byte-to-verdict histogram per replay and action (cycles, ns)",
+   "builds.csv (export)": "routed WNS/WHS, utilization, provenance of this build"
+  },
+  "plots": [
+   "board_latency: count vs latency_ns per action (histogram)",
+   "bit_exact_share per symbol-day (should be 1)"
+  ],
+  "confirms_if": "failures = 0, decisions_bit_exact = decisions_expected with no gaps, mismatches = 0 for every core, and latency p99 within a few cycles of p50",
+  "refutes_if": "any mismatch, missing or unexpected decision, or a latency tail that grows with load"
+ },
+ "evidence_label": "provisional-smoke-hardware",
+ "caveats": [
+  "On-chip last-byte-to-verdict cycles, not end-to-end latency (no NIC or host path).",
+  "Routed WNS +0.227 ns at 50 MHz is a thin margin from one Vivado run; rebuild and check timing after any change.",
+  "The committed UART bundle is a synthetic smoke model.",
+  "Command is the documented template in boards/nexys_a7/README.md; the per-replay invocations differ in --itch and --output."
+ ]
+}

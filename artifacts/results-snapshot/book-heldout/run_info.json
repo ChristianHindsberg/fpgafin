@@ -1,0 +1,36 @@
+{
+ "name": "book-heldout",
+ "title": "Capacity rule against the full-day book RTL on held-out days",
+ "command": "python -m src.commands.itch_book_heldout combine --output-dir results/book-heldout",
+ "git_commit": "1551ae8088640e1ba2bfbe79ef333b04d54a037f",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "results/book-heldout/selection.json",
+  "results/itch-capacity-heldout.json",
+  "results/book-heldout/days"
+ ],
+ "hypothesis": "The capacity rule (faults on overflow, off-grid prices inside the window, and removals of an outside-window order that could be the touch), fitted on the December 2025 week, predicts the full-day book RTL on held-out days: every symbol-day it calls exact is bit-exact with no fault.",
+ "how_to_analyse": {
+  "tables": {
+   "summary.csv": "one row per simulated symbol-day: model verdict, RTL outcome (bit-exact / faulted / diverged / missing), decisions compared",
+   "summary.json": "rows, confusion counts, conservatism rate, per-verdict table",
+   "selection.json": "the chosen symbol-days, the seed and the faulty sample size",
+   "days/<day>_<SYMBOL>.json": "raw itch_book_day output per symbol-day"
+  },
+  "plots": [
+   "confusion table (model exact/faulty x RTL bit-exact/faulted/diverged)",
+   "RTL outcome per model verdict"
+  ],
+  "confirms_if": "exact_but_diverged and exact_but_faulted are 0 and nothing is missing (claim_holds); the conservatism rate is the share of sampled faulty-called days the RTL replays bit-exactly",
+  "refutes_if": "any symbol-day the model calls exact diverges or faults in the RTL"
+ },
+ "evidence_label": "provisional-smoke-hardware (RTL simulation of the book, not a board run)",
+ "caveats": [
+  "Candidate 0 only, as in the December full-day check.",
+  "Faulty-called days are a seeded random sample, not all of them.",
+  "A faulted RTL run stops being comparable at the fault, so faulty_and_faulted does not show whether decisions after the fault would have matched.",
+  "Held-out days use per-day universes (manifests/itch-universe-<day>.json)."
+ ]
+}

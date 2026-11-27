@@ -1,0 +1,34 @@
+{
+ "name": "t65-saving-fidelity",
+ "title": "Must-complete saving model under simulator fidelity, fee regimes and a second sealed day",
+ "command": "python -m src.commands.itch_saving_fidelity report --split manifests/itch-split-v1.json --tapes results/t64-fidelity/tapes.json --frozen results/itch-must-complete-saving --day 2025-12-12 --day 2025-11-28 --output-dir results/t65-saving-fidelity",
+ "git_commit": "1abede028a040d23339d170c5acac5bda8d038fa",
+ "git_dirty": false,
+ "date": "2026-10-27",
+ "machine": "lab machine",
+ "inputs": [
+  "results/t65-saving-fidelity/components/*/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/t65-saving-fidelity/models/*",
+  "results/t64-fidelity/tapes.json",
+  "results/itch-must-complete-saving"
+ ],
+ "hypothesis": "T65 (pre-registered in docs/preregistrations/T65-saving-model-fidelity.md): the saving teacher's zero rule, retrained on the F2+F4 label, still beats always-post at 1 us pessimistic under F2+F4 at contract fees and at ($0.0010, $0.0008), on 2025-12-12 and on 2025-11-28.",
+ "how_to_analyse": {
+  "tables": {
+   "report.json": "predictions (verdict per scenario and day); results/<day>/<group>/scenarios/<fit>/{retrained,t62_frozen}: per policy gain over always-post with t and bootstrap intervals and the breakdown",
+   "gains.csv": "one row per day, group, model, scenario and policy at the reference cell"
+  },
+  "plots": [],
+  "confirms_if": "predictions.status == 'supported': every prediction scenario on both days has seen gain > 0 with t interval above zero and >= 3 of 4 positive held-out symbol-days",
+  "refutes_if": "predictions.status == 'refuted': seen gain <= 0 on 2025-12-12 under F2+F4 at contract fees"
+ },
+ "evidence_label": "research-model-one-week; secondary analysis next to the frozen itch-v1 contract, not a policy and not a profitability claim",
+ "caveats": [
+  "The depth walk ignores hidden liquidity and market impact (T64).",
+  "F2 still credits fills from worse-price executions on one venue (T64).",
+  "Tapes are read from the 2025-12-12 Stock Directory and applied to every day; T64 found 2025-11-28 agrees.",
+  "2025-11-28 is a half session; held-out n = 4 per day.",
+  "Fee regimes other than the contract are scenarios, not confirmed schedules for the sample dates."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "itch-universe-v1",
+ "selected_from": "01302019.NASDAQ_ITCH50.gz",
+ "selected_from_sha256": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be",
+ "rule": "round_lot 100, $5-$60 last add price, >=5000 executions, alphabetic, top by executions",
+ "symbols": [
+  "AMD",
+  "MU",
+  "T",
+  "QCOM",
+  "INTC",
+  "TQQQ",
+  "VALE",
+  "CRON",
+  "EBAY",
+  "TVIX",
+  "VZ",
+  "CMCSA",
+  "PFE",
+  "CSCO",
+  "AMAT",
+  "VXXB"
+ ],
+ "label": "universe v2 (per-day, same rule as itch-universe-v1: round lot 100, last add price $5-$60, >=5000 executions, alphabetic, top 16 by executions)",
+ "trading_day": "2019-01-30",
+ "v1_symbols_present_for_reference": [
+  "CETX",
+  "WVE",
+  "SOXL",
+  "INTC",
+  "TQQQ"
+ ]
+}

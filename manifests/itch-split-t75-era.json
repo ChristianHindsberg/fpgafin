@@ -1,0 +1,54 @@
+{
+ "schema": "itch-split-v1",
+ "contract": "itch-v1",
+ "universe": [
+  "CETX",
+  "WVE",
+  "QBTS",
+  "SOXL",
+  "INTC",
+  "WBD",
+  "RGTI",
+  "IREN",
+  "TQQQ",
+  "SOFI",
+  "BMNR",
+  "TWG",
+  "FULC",
+  "SMCI",
+  "RKLB",
+  "CIFR"
+ ],
+ "universe_rule": "chosen from the 2025-12-08 scan only: round lot 100, $5-$60 last add price, >=5000 executions, alphabetic, top 16 by executions",
+ "days": {
+  "train": [
+   "2019-01-30",
+   "2019-03-27",
+   "2019-07-30",
+   "2019-08-30",
+   "2019-10-18",
+   "2019-10-30",
+   "2019-12-30",
+   "2020-01-30"
+  ],
+  "validation": [
+   "2021-07-13",
+   "2021-08-13"
+  ],
+  "test": [
+   "2025-12-12",
+   "2026-05-15",
+   "2026-05-18",
+   "2026-06-12"
+  ]
+ },
+ "held_out_symbols": [
+  "FULC",
+  "RGTI",
+  "SOXL",
+  "WVE"
+ ],
+ "held_out_rule": "every fourth symbol in alphabetical order (indices 3, 7, 11, 15); never used for fitting, shifts, or thresholds; evaluated on the test day only",
+ "sealed": "test day rows are read only by the final evaluation after all fitting and threshold choices",
+ "note": "T75 era-transfer split (docs/preregistrations/T75-saving-model-era-transfer.md): the v1 universe and held-out symbols, with 2019-2021 fitting days and the 2025-12-12 and 2026 test days. Fitting uses the seen symbols present on each day."
+}

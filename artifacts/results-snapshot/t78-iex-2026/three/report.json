@@ -1,0 +1,1671 @@
+{
+ "schema": "itch-saving-fresh-v1",
+ "contract": {
+  "version": "itch-v1",
+  "units": {
+   "time": "ns since midnight",
+   "price": "ITCH price(4)",
+   "size": "shares",
+   "markout": "half price(4) units per share"
+  },
+  "tick": 100,
+  "order_shares": 100,
+  "candidates": [
+   {
+    "side": 1,
+    "offset_ticks": 0
+   },
+   {
+    "side": 1,
+    "offset_ticks": 1
+   },
+   {
+    "side": -1,
+    "offset_ticks": 0
+   },
+   {
+    "side": -1,
+    "offset_ticks": 1
+   }
+  ],
+  "book": {
+   "tick": 100,
+   "decision_spacing_ns": 1000000000,
+   "open_exclusion_ns": 300000000000,
+   "close_exclusion_ns": 300000000000,
+   "flow_half_life_log2": 23,
+   "maximum_spread_ticks": 20
+  },
+  "feature_names": [
+   "spread_ticks",
+   "near_touch_shares",
+   "far_touch_shares",
+   "near_touch_orders",
+   "far_touch_orders",
+   "near_level1_shares",
+   "far_level1_shares",
+   "touch_imbalance_shares",
+   "queue_ahead_shares",
+   "offset_ticks",
+   "near_add_flow",
+   "near_cancel_flow",
+   "near_execution_flow",
+   "far_add_flow",
+   "far_cancel_flow",
+   "far_execution_flow",
+   "last_execution_sign",
+   "last_execution_age_log2",
+   "near_touch_age_log2",
+   "far_touch_age_log2"
+  ],
+  "feature_quantization": "q = sat_int8(round_ties_away(x / 2**shift)), shift fitted on training days only",
+  "fill_horizons_ns": [
+   1000000,
+   10000000,
+   100000000,
+   1000000000
+  ],
+  "order_life_ns": 1000000000,
+  "markouts_ns": [
+   1000000,
+   100000000,
+   1000000000
+  ],
+  "policy_markout_ns": 100000000,
+  "latency_grid_ns": [
+   100,
+   1000,
+   10000,
+   30000,
+   100000,
+   1000000,
+   10000000
+  ],
+  "reference_latency_ns": 1000,
+  "bounds": [
+   "optimistic",
+   "pessimistic"
+  ],
+  "race_window_ns": 30000,
+  "reference_bound": "pessimistic",
+  "maker_rebate_price4": 20,
+  "taker_fee_price4": 30,
+  "fees_status": "assumed; confirm against the Nasdaq price list",
+  "sha256": "a696295740e5d8f19ef9f53d092937e59a6bc3c24de7bb12a604cda958943fff"
+ },
+ "units": "half price(4) units x shares per covered candidate",
+ "reference_cell": {
+  "latency_ns": 1000,
+  "bound": "pessimistic"
+ },
+ "fresh_days": [
+  "2026-05-15",
+  "2026-05-18",
+  "2026-06-12"
+ ],
+ "days_scored_primary": [
+  "2026-05-15",
+  "2026-05-18",
+  "2026-06-12"
+ ],
+ "days_without_components": [],
+ "days_without_primary_symbol_days": [],
+ "excluded_symbol_days": [],
+ "scored_symbols": {
+  "2026-05-15": [
+   "BMNR",
+   "CETX",
+   "CIFR",
+   "FULC",
+   "INTC",
+   "IREN",
+   "QBTS",
+   "RGTI",
+   "RKLB",
+   "SMCI",
+   "SOFI",
+   "SOXL",
+   "TQQQ",
+   "TWG",
+   "WBD",
+   "WVE"
+  ],
+  "2026-05-18": [
+   "BMNR",
+   "CETX",
+   "CIFR",
+   "FULC",
+   "INTC",
+   "IREN",
+   "QBTS",
+   "RGTI",
+   "RKLB",
+   "SMCI",
+   "SOFI",
+   "SOXL",
+   "TQQQ",
+   "TWG",
+   "WBD",
+   "WVE"
+  ],
+  "2026-06-12": [
+   "BMNR",
+   "CETX",
+   "CIFR",
+   "FULC",
+   "INTC",
+   "IREN",
+   "QBTS",
+   "RGTI",
+   "RKLB",
+   "SMCI",
+   "SOFI",
+   "SOXL",
+   "TQQQ",
+   "TWG",
+   "WBD",
+   "WVE"
+  ]
+ },
+ "scenarios": [
+  [
+   "walk",
+   "walk",
+   0.0
+  ],
+  [
+   "short",
+   "short",
+   0.0
+  ],
+  [
+   "short_k0.5",
+   "short",
+   0.5
+  ]
+ ],
+ "primary_scenario": "short_k0.5",
+ "shortfall_ticks": 1,
+ "policies": [
+  "saving_teacher_zero",
+  "saving_tree_int8_zero",
+  "saving_teacher_zero_guard",
+  "saving_tree_int8_zero_guard"
+ ],
+ "models": {
+  "f2f4__contract/saving-policy.json": "484f83a5d2def2048d79cf7fc3751ff56909eaced49ae8b87c1717a9838e2803",
+  "f2f4__contract/saving-tree-int8.json": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6",
+  "f2f4__contract/saving-model.joblib": "a1d442775ac7b73bb6d138b8ebb67ed2f06a3c051428c9832e99f0f5b2b9f398",
+  "f2f4__cap10_rebate8/saving-policy.json": "563631a2aacc56361de89117b9234ca54d6a3fb31ce1f87a3223ac814ba2f55a",
+  "f2f4__cap10_rebate8/saving-tree-int8.json": "ba7deadf60f794555fe2e869bceee6743f5ca4b11a25c56631c3cf2b424a5889",
+  "f2f4__cap10_rebate8/saving-model.joblib": "892a38d4b40d22fa031163c1cbb3f72617abf55149777e7cb87fa024e30dc8d0"
+ },
+ "resamples": 10000,
+ "seed": 20261026,
+ "checks": {
+  "short_walk_symbol_days": [
+   [
+    "2026-05-15",
+    "CETX",
+    236
+   ],
+   [
+    "2026-05-18",
+    "CETX",
+    706
+   ]
+  ],
+  "changed_by_shortfall": [
+   [
+    "2026-05-15",
+    "BMNR"
+   ],
+   [
+    "2026-05-15",
+    "CETX"
+   ],
+   [
+    "2026-05-15",
+    "CIFR"
+   ],
+   [
+    "2026-05-15",
+    "FULC"
+   ],
+   [
+    "2026-05-15",
+    "INTC"
+   ],
+   [
+    "2026-05-15",
+    "IREN"
+   ],
+   [
+    "2026-05-15",
+    "QBTS"
+   ],
+   [
+    "2026-05-15",
+    "RGTI"
+   ],
+   [
+    "2026-05-15",
+    "RKLB"
+   ],
+   [
+    "2026-05-15",
+    "SMCI"
+   ],
+   [
+    "2026-05-15",
+    "SOFI"
+   ],
+   [
+    "2026-05-15",
+    "SOXL"
+   ],
+   [
+    "2026-05-15",
+    "TQQQ"
+   ],
+   [
+    "2026-05-15",
+    "TWG"
+   ],
+   [
+    "2026-05-15",
+    "WBD"
+   ],
+   [
+    "2026-05-15",
+    "WVE"
+   ],
+   [
+    "2026-05-18",
+    "BMNR"
+   ],
+   [
+    "2026-05-18",
+    "CETX"
+   ],
+   [
+    "2026-05-18",
+    "CIFR"
+   ],
+   [
+    "2026-05-18",
+    "FULC"
+   ],
+   [
+    "2026-05-18",
+    "INTC"
+   ],
+   [
+    "2026-05-18",
+    "IREN"
+   ],
+   [
+    "2026-05-18",
+    "QBTS"
+   ],
+   [
+    "2026-05-18",
+    "RGTI"
+   ],
+   [
+    "2026-05-18",
+    "RKLB"
+   ],
+   [
+    "2026-05-18",
+    "SMCI"
+   ],
+   [
+    "2026-05-18",
+    "SOFI"
+   ],
+   [
+    "2026-05-18",
+    "SOXL"
+   ],
+   [
+    "2026-05-18",
+    "TQQQ"
+   ],
+   [
+    "2026-05-18",
+    "WBD"
+   ],
+   [
+    "2026-05-18",
+    "WVE"
+   ],
+   [
+    "2026-06-12",
+    "BMNR"
+   ],
+   [
+    "2026-06-12",
+    "CETX"
+   ],
+   [
+    "2026-06-12",
+    "CIFR"
+   ],
+   [
+    "2026-06-12",
+    "FULC"
+   ],
+   [
+    "2026-06-12",
+    "INTC"
+   ],
+   [
+    "2026-06-12",
+    "IREN"
+   ],
+   [
+    "2026-06-12",
+    "QBTS"
+   ],
+   [
+    "2026-06-12",
+    "RGTI"
+   ],
+   [
+    "2026-06-12",
+    "RKLB"
+   ],
+   [
+    "2026-06-12",
+    "SMCI"
+   ],
+   [
+    "2026-06-12",
+    "SOFI"
+   ],
+   [
+    "2026-06-12",
+    "SOXL"
+   ],
+   [
+    "2026-06-12",
+    "TQQQ"
+   ],
+   [
+    "2026-06-12",
+    "TWG"
+   ],
+   [
+    "2026-06-12",
+    "WBD"
+   ],
+   [
+    "2026-06-12",
+    "WVE"
+   ]
+  ]
+ },
+ "groups": {
+  "primary": {
+   "symbol_days": 48,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1921.686605895283,
+      "t_ci95_low": 755.2976774966378,
+      "t_ci95_high": 3088.0755342939283,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1198.275245054673,
+      "day_ci95_high": 3277.162973036988,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1198.275245054673,
+       "2026-05-18": 1289.6215995941875,
+       "2026-06-12": 3277.162973036988
+      },
+      "day_mean_t_ci95_low": -996.5918245710975,
+      "day_mean_t_ci95_high": 4839.965036361664,
+      "median": 757.8581562213665,
+      "weighted_mean": 1726.0129699119354,
+      "mean_of_day_means": 1921.686605895283,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1873.5789616520187,
+      "t_ci95_low": 619.1609573694577,
+      "t_ci95_high": 3127.9969659345797,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 3,
+      "positive_share": 0.9375,
+      "days": 3,
+      "day_ci95_low": 1120.8117544714876,
+      "day_ci95_high": 3141.998002374475,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1120.8117544714876,
+       "2026-05-18": 1357.927128110093,
+       "2026-06-12": 3141.9980023744747
+      },
+      "day_mean_t_ci95_low": -871.0515603468564,
+      "day_mean_t_ci95_high": 4618.209483650893,
+      "median": 639.7986168200471,
+      "weighted_mean": 1757.132690419467,
+      "mean_of_day_means": 1873.5789616520185,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1922.6472462989852,
+      "t_ci95_low": 756.4286127942689,
+      "t_ci95_high": 3088.8658798037013,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1202.8989695444689,
+      "day_ci95_high": 3277.162973036988,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1202.8989695444689,
+       "2026-05-18": 1287.8797963154989,
+       "2026-06-12": 3277.162973036988
+      },
+      "day_mean_t_ci95_low": -993.269191523191,
+      "day_mean_t_ci95_high": 4838.563684121162,
+      "median": 757.8581562213665,
+      "weighted_mean": 1726.0188307289486,
+      "mean_of_day_means": 1922.6472462989852,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1874.5289728040204,
+      "t_ci95_low": 620.2829045386093,
+      "t_ci95_high": 3128.7750410694316,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 3,
+      "positive_share": 0.9375,
+      "days": 3,
+      "day_ci95_low": 1125.4035912061815,
+      "day_ci95_high": 3141.998002374475,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1125.4035912061813,
+       "2026-05-18": 1356.1853248314044,
+       "2026-06-12": 3141.9980023744747
+      },
+      "day_mean_t_ci95_low": -867.2359531199156,
+      "day_mean_t_ci95_high": 4616.293898727956,
+      "median": 639.7986168200471,
+      "weighted_mean": 1757.1384751219734,
+      "mean_of_day_means": 1874.52897280402,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1894.1251589769774,
+      "t_ci95_low": 733.6158417703359,
+      "t_ci95_high": 3054.634476183619,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 47,
+      "negative": 1,
+      "positive_share": 0.9791666666666666,
+      "days": 3,
+      "day_ci95_low": 986.9615565074108,
+      "day_ci95_high": 3237.191868274636,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 986.9615565074109,
+       "2026-05-18": 1458.222052148886,
+       "2026-06-12": 3237.1918682746355
+      },
+      "day_mean_t_ci95_low": -1053.9432621027192,
+      "day_mean_t_ci95_high": 4842.193580056674,
+      "median": 786.1890562425942,
+      "weighted_mean": 1692.1376279675144,
+      "mean_of_day_means": 1894.1251589769774,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1852.7516276029055,
+      "t_ci95_low": 618.7145741543329,
+      "t_ci95_high": 3086.7886810514783,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 978.7830887732365,
+      "day_ci95_high": 3126.8229803781437,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 978.7830887732366,
+       "2026-05-18": 1452.6488136573362,
+       "2026-06-12": 3126.822980378144
+      },
+      "day_mean_t_ci95_low": -950.6729419052958,
+      "day_mean_t_ci95_high": 4656.176197111106,
+      "median": 682.5664478461267,
+      "weighted_mean": 1737.5290491014682,
+      "mean_of_day_means": 1852.7516276029055,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1936.5065487254997,
+      "t_ci95_low": 786.5933554672126,
+      "t_ci95_high": 3086.4197419837865,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 47,
+      "negative": 1,
+      "positive_share": 0.9791666666666666,
+      "days": 3,
+      "day_ci95_low": 1082.3311355890435,
+      "day_ci95_high": 3237.191868274636,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1082.3311355890435,
+       "2026-05-18": 1489.9966423128203,
+       "2026-06-12": 3237.1918682746355
+      },
+      "day_mean_t_ci95_low": -907.1362652633306,
+      "day_mean_t_ci95_high": 4780.14936271433,
+      "median": 786.1890562425942,
+      "weighted_mean": 1692.4596889961258,
+      "mean_of_day_means": 1936.5065487254997,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1890.4170309568701,
+      "t_ci95_low": 663.8459931790983,
+      "t_ci95_high": 3116.988068734642,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1060.0047086711957,
+      "day_ci95_high": 3126.8229803781437,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1060.0047086711957,
+       "2026-05-18": 1484.4234038212703,
+       "2026-06-12": 3126.822980378144
+      },
+      "day_mean_t_ci95_low": -821.2301472901124,
+      "day_mean_t_ci95_high": 4602.064209203852,
+      "median": 682.5664478461267,
+      "weighted_mean": 1737.817339645763,
+      "mean_of_day_means": 1890.4170309568701,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1599.2472112233947,
+      "t_ci95_low": 457.76316473490306,
+      "t_ci95_high": 2740.7312577118864,
+      "p_sign_flip": 6.999930000699993e-05,
+      "positive": 41,
+      "negative": 7,
+      "positive_share": 0.8541666666666666,
+      "days": 3,
+      "day_ci95_low": 745.0004161140038,
+      "day_ci95_high": 2876.44801174734,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 745.000416114004,
+       "2026-05-18": 1176.2932058088413,
+       "2026-06-12": 2876.4480117473395
+      },
+      "day_mean_t_ci95_low": -1200.1619328854492,
+      "day_mean_t_ci95_high": 4398.6563553322385,
+      "median": 465.280050763448,
+      "weighted_mean": 1284.6339554425679,
+      "mean_of_day_means": 1599.2472112233947,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1524.8019753302353,
+      "t_ci95_low": 303.7073671033279,
+      "t_ci95_high": 2745.8965835571425,
+      "p_sign_flip": 0.0005099949000509995,
+      "positive": 40,
+      "negative": 8,
+      "positive_share": 0.8333333333333334,
+      "days": 3,
+      "day_ci95_low": 714.4978749747779,
+      "day_ci95_high": 2721.3124767213267,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 714.4978749747779,
+       "2026-05-18": 1138.5955742946005,
+       "2026-06-12": 2721.3124767213267
+      },
+      "day_mean_t_ci95_low": -1102.627572236036,
+      "day_mean_t_ci95_high": 4152.231522896506,
+      "median": 382.28579193150483,
+      "weighted_mean": 1277.1957436767873,
+      "mean_of_day_means": 1524.801975330235,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1641.6286009719176,
+      "t_ci95_low": 509.96762734522827,
+      "t_ci95_high": 2773.289574598607,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 41,
+      "negative": 7,
+      "positive_share": 0.8541666666666666,
+      "days": 3,
+      "day_ci95_low": 840.3699951956365,
+      "day_ci95_high": 2876.44801174734,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 840.3699951956366,
+       "2026-05-18": 1208.067795972776,
+       "2026-06-12": 2876.4480117473395
+      },
+      "day_mean_t_ci95_low": -1053.8435728948273,
+      "day_mean_t_ci95_high": 4337.100774838662,
+      "median": 465.280050763448,
+      "weighted_mean": 1284.9560164711793,
+      "mean_of_day_means": 1641.6286009719172,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1562.4673786841995,
+      "t_ci95_low": 348.05764072208694,
+      "t_ci95_high": 2776.877116646312,
+      "p_sign_flip": 0.00013999860001399987,
+      "positive": 40,
+      "negative": 8,
+      "positive_share": 0.8333333333333334,
+      "days": 3,
+      "day_ci95_low": 795.7194948727371,
+      "day_ci95_high": 2721.3124767213267,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 795.7194948727372,
+       "2026-05-18": 1170.370164458535,
+       "2026-06-12": 2721.3124767213267
+      },
+      "day_mean_t_ci95_low": -973.644097228389,
+      "day_mean_t_ci95_high": 4098.578854596788,
+      "median": 382.28579193150483,
+      "weighted_mean": 1277.484034221082,
+      "mean_of_day_means": 1562.4673786841995,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 48,
+     "mean": 2087.023444485331,
+     "t_ci95_low": 824.5280273212502,
+     "t_ci95_high": 3349.5188616494115,
+     "p_sign_flip": 0.0009099909000909991,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 836.1481378462512,
+     "day_ci95_high": 2740.1789464375593,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2684.743249172181,
+      "2026-05-18": 2740.1789464375593,
+      "2026-06-12": 836.1481378462513
+     },
+     "day_mean_t_ci95_low": -604.8983244423325,
+     "day_mean_t_ci95_high": 4778.945213412994,
+     "median": 2062.1781399901074,
+     "weighted_mean": 3180.7633523873315,
+     "mean_of_day_means": 2087.023444485331,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short": {
+     "n": 48,
+     "mean": 1912.0487457523302,
+     "t_ci95_low": 635.8154081487016,
+     "t_ci95_high": 3188.282083355959,
+     "p_sign_flip": 0.0023499765002349977,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 531.2844701548687,
+     "day_ci95_high": 2821.605800009334,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2821.6058000093335,
+      "2026-05-18": 2383.2559670927876,
+      "2026-06-12": 531.2844701548687
+     },
+     "day_mean_t_ci95_low": -1107.9109751005374,
+     "day_mean_t_ci95_high": 4932.008466605197,
+     "median": 1922.961472200406,
+     "weighted_mean": 2898.8086115952838,
+     "mean_of_day_means": 1912.0487457523298,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short_k0.5": {
+     "n": 48,
+     "mean": 3080.9155777155393,
+     "t_ci95_low": 1645.5366275907684,
+     "t_ci95_high": 4516.29452784031,
+     "p_sign_flip": 0.00013999860001399987,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 1865.5707263614793,
+     "day_ci95_high": 3837.4092962083996,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 3837.4092962084,
+      "2026-05-18": 3539.7667105767378,
+      "2026-06-12": 1865.5707263614788
+     },
+     "day_mean_t_ci95_low": 440.30510704951575,
+     "day_mean_t_ci95_high": 5721.526048381562,
+     "median": 3137.501493259998,
+     "weighted_mean": 4524.242235939748,
+     "mean_of_day_means": 3080.915577715539,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.5977720375381519,
+    "saving_tree_int8_zero": 0.5898541389480276,
+    "saving_teacher_zero_guard": 0.5989116327204872,
+    "saving_tree_int8_zero_guard": 0.5910372966373328
+   },
+   "guard_fail_share": 0.0026851929296308687
+  },
+  "primary_no_cetx": {
+   "symbol_days": 45,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 45,
+      "mean": 2023.3931263003915,
+      "t_ci95_low": 784.3681295947001,
+      "t_ci95_high": 3262.418123006083,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 0,
+      "positive_share": 1.0,
+      "days": 3,
+      "day_ci95_low": 1303.8405335004948,
+      "day_ci95_high": 3382.8736200411972,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1303.8405335004945,
+       "2026-05-18": 1383.4652253594832,
+       "2026-06-12": 3382.873620041197
+      },
+      "day_mean_t_ci95_low": -902.9647837755074,
+      "day_mean_t_ci95_high": 4949.75103637629,
+      "median": 787.7050759744548,
+      "weighted_mean": 1726.6870207608713,
+      "mean_of_day_means": 2023.3931263003915,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 45,
+      "mean": 1998.766693333274,
+      "t_ci95_low": 666.2211003544548,
+      "t_ci95_high": 3331.312286312093,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 43,
+      "negative": 2,
+      "positive_share": 0.9555555555555556,
+      "days": 3,
+      "day_ci95_low": 1224.1039666743486,
+      "day_ci95_high": 3338.959089243013,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1224.1039666743486,
+       "2026-05-18": 1433.2370240824598,
+       "2026-06-12": 3338.9590892430133
+      },
+      "day_mean_t_ci95_low": -896.1021707093469,
+      "day_mean_t_ci95_high": 4893.635557375895,
+      "median": 724.6480294696466,
+      "weighted_mean": 1758.4749055042894,
+      "mean_of_day_means": 1998.766693333274,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 45,
+      "mean": 2023.3931263003915,
+      "t_ci95_low": 784.3681295947001,
+      "t_ci95_high": 3262.418123006083,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 0,
+      "positive_share": 1.0,
+      "days": 3,
+      "day_ci95_low": 1303.8405335004948,
+      "day_ci95_high": 3382.8736200411972,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1303.8405335004945,
+       "2026-05-18": 1383.4652253594832,
+       "2026-06-12": 3382.873620041197
+      },
+      "day_mean_t_ci95_low": -902.9647837755074,
+      "day_mean_t_ci95_high": 4949.75103637629,
+      "median": 787.7050759744548,
+      "weighted_mean": 1726.6870207608713,
+      "mean_of_day_means": 2023.3931263003915,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 45,
+      "mean": 1998.766693333274,
+      "t_ci95_low": 666.2211003544548,
+      "t_ci95_high": 3331.312286312093,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 43,
+      "negative": 2,
+      "positive_share": 0.9555555555555556,
+      "days": 3,
+      "day_ci95_low": 1224.1039666743486,
+      "day_ci95_high": 3338.959089243013,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1224.1039666743486,
+       "2026-05-18": 1433.2370240824598,
+       "2026-06-12": 3338.9590892430133
+      },
+      "day_mean_t_ci95_low": -896.1021707093469,
+      "day_mean_t_ci95_high": 4893.635557375895,
+      "median": 724.6480294696466,
+      "weighted_mean": 1758.4749055042894,
+      "mean_of_day_means": 1998.766693333274,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 45,
+      "mean": 2006.49484738585,
+      "t_ci95_low": 791.600668039813,
+      "t_ci95_high": 3221.3890267318875,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 0,
+      "positive_share": 1.0,
+      "days": 3,
+      "day_ci95_low": 1293.130762315388,
+      "day_ci95_high": 3338.9305854188706,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1293.130762315388,
+       "2026-05-18": 1387.4231944232927,
+       "2026-06-12": 3338.9305854188706
+      },
+      "day_mean_t_ci95_low": -862.4008455671292,
+      "day_mean_t_ci95_high": 4875.39054033883,
+      "median": 768.1361484254571,
+      "weighted_mean": 1692.7658410765732,
+      "mean_of_day_means": 2006.4948473858503,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 45,
+      "mean": 1997.6500276789739,
+      "t_ci95_low": 697.0332928375587,
+      "t_ci95_high": 3298.266762520389,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 44,
+      "negative": 1,
+      "positive_share": 0.9777777777777777,
+      "days": 3,
+      "day_ci95_low": 1222.3193082968944,
+      "day_ci95_high": 3321.46520957111,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1222.3193082968944,
+       "2026-05-18": 1449.1655651689182,
+       "2026-06-12": 3321.465209571109
+      },
+      "day_mean_t_ci95_low": -864.2122302731805,
+      "day_mean_t_ci95_high": 4859.512285631128,
+      "median": 691.6932422171599,
+      "weighted_mean": 1738.9444208300388,
+      "mean_of_day_means": 1997.6500276789739,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 45,
+      "mean": 2006.49484738585,
+      "t_ci95_low": 791.600668039813,
+      "t_ci95_high": 3221.3890267318875,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 0,
+      "positive_share": 1.0,
+      "days": 3,
+      "day_ci95_low": 1293.130762315388,
+      "day_ci95_high": 3338.9305854188706,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1293.130762315388,
+       "2026-05-18": 1387.4231944232927,
+       "2026-06-12": 3338.9305854188706
+      },
+      "day_mean_t_ci95_low": -862.4008455671292,
+      "day_mean_t_ci95_high": 4875.39054033883,
+      "median": 768.1361484254571,
+      "weighted_mean": 1692.7658410765732,
+      "mean_of_day_means": 2006.4948473858503,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 45,
+      "mean": 1997.6500276789739,
+      "t_ci95_low": 697.0332928375587,
+      "t_ci95_high": 3298.266762520389,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 44,
+      "negative": 1,
+      "positive_share": 0.9777777777777777,
+      "days": 3,
+      "day_ci95_low": 1222.3193082968944,
+      "day_ci95_high": 3321.46520957111,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1222.3193082968944,
+       "2026-05-18": 1449.1655651689182,
+       "2026-06-12": 3321.465209571109
+      },
+      "day_mean_t_ci95_low": -864.2122302731805,
+      "day_mean_t_ci95_high": 4859.512285631128,
+      "median": 691.6932422171599,
+      "weighted_mean": 1738.9444208300388,
+      "mean_of_day_means": 1997.6500276789739,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 45,
+      "mean": 1692.5030320913975,
+      "t_ci95_low": 495.9069955481466,
+      "t_ci95_high": 2889.0990686346486,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 39,
+      "negative": 6,
+      "positive_share": 0.8666666666666667,
+      "days": 3,
+      "day_ci95_low": 1035.0388792290871,
+      "day_ci95_high": 2955.771125384527,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1035.0388792290871,
+       "2026-05-18": 1086.6990916605782,
+       "2026-06-12": 2955.7711253845264
+      },
+      "day_mean_t_ci95_low": -1025.9562986493872,
+      "day_mean_t_ci95_high": 4410.9623628321815,
+      "median": 439.03565757182037,
+      "weighted_mean": 1284.9470351732764,
+      "mean_of_day_means": 1692.5030320913972,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 45,
+      "mean": 1648.837100970353,
+      "t_ci95_low": 358.96831279607113,
+      "t_ci95_high": 2938.705889144635,
+      "p_sign_flip": 4.999950000499995e-05,
+      "positive": 38,
+      "negative": 7,
+      "positive_share": 0.8444444444444444,
+      "days": 3,
+      "day_ci95_low": 940.4150802452054,
+      "day_ci95_high": 2890.5546592652754,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 940.4150802452053,
+       "2026-05-18": 1115.5415634005797,
+       "2026-06-12": 2890.554659265276
+      },
+      "day_mean_t_ci95_low": -1031.3439535958557,
+      "day_mean_t_ci95_high": 4329.0181555365625,
+      "median": 429.46441460949904,
+      "weighted_mean": 1278.257454915529,
+      "mean_of_day_means": 1648.8371009703535,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 45,
+      "mean": 1692.5030320913975,
+      "t_ci95_low": 495.9069955481466,
+      "t_ci95_high": 2889.0990686346486,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 39,
+      "negative": 6,
+      "positive_share": 0.8666666666666667,
+      "days": 3,
+      "day_ci95_low": 1035.0388792290871,
+      "day_ci95_high": 2955.771125384527,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1035.0388792290871,
+       "2026-05-18": 1086.6990916605782,
+       "2026-06-12": 2955.7711253845264
+      },
+      "day_mean_t_ci95_low": -1025.9562986493872,
+      "day_mean_t_ci95_high": 4410.9623628321815,
+      "median": 439.03565757182037,
+      "weighted_mean": 1284.9470351732764,
+      "mean_of_day_means": 1692.5030320913972,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 45,
+      "mean": 1648.837100970353,
+      "t_ci95_low": 358.96831279607113,
+      "t_ci95_high": 2938.705889144635,
+      "p_sign_flip": 4.999950000499995e-05,
+      "positive": 38,
+      "negative": 7,
+      "positive_share": 0.8444444444444444,
+      "days": 3,
+      "day_ci95_low": 940.4150802452054,
+      "day_ci95_high": 2890.5546592652754,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 940.4150802452053,
+       "2026-05-18": 1115.5415634005797,
+       "2026-06-12": 2890.554659265276
+      },
+      "day_mean_t_ci95_low": -1031.3439535958557,
+      "day_mean_t_ci95_high": 4329.0181555365625,
+      "median": 429.46441460949904,
+      "weighted_mean": 1278.257454915529,
+      "mean_of_day_means": 1648.8371009703535,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 45,
+     "mean": 2190.4858210174903,
+     "t_ci95_low": 850.0939570047356,
+     "t_ci95_high": 3530.8776850302447,
+     "p_sign_flip": 0.001019989800101999,
+     "positive": 42,
+     "negative": 3,
+     "positive_share": 0.9333333333333333,
+     "days": 3,
+     "day_ci95_low": 927.4850289532125,
+     "day_ci95_high": 2936.4367778394067,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2707.5356562598504,
+      "2026-05-18": 2936.4367778394076,
+      "2026-06-12": 927.4850289532125
+     },
+     "day_mean_t_ci95_low": -541.4752557056245,
+     "day_mean_t_ci95_high": 4922.446897740605,
+     "median": 2096.198524554063,
+     "weighted_mean": 3183.249273666586,
+     "mean_of_day_means": 2190.4858210174903,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short": {
+     "n": 45,
+     "mean": 1955.2613785545047,
+     "t_ci95_low": 639.6614502250982,
+     "t_ci95_high": 3270.8613068839113,
+     "p_sign_flip": 0.0027199728002719973,
+     "positive": 42,
+     "negative": 3,
+     "positive_share": 0.9333333333333333,
+     "days": 3,
+     "day_ci95_low": 603.604306291555,
+     "day_ci95_high": 2756.0227583415963,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2506.157071030364,
+      "2026-05-18": 2756.0227583415963,
+      "2026-06-12": 603.6043062915546
+     },
+     "day_mean_t_ci95_low": -969.1088011896575,
+     "day_mean_t_ci95_high": 4879.631558298667,
+     "median": 1959.9647654701607,
+     "weighted_mean": 2900.858231296248,
+     "mean_of_day_means": 1955.2613785545047,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short_k0.5": {
+     "n": 45,
+     "mean": 3199.2637665727407,
+     "t_ci95_low": 1713.8549514829767,
+     "t_ci95_high": 4684.672581662505,
+     "p_sign_flip": 4.999950000499995e-05,
+     "positive": 42,
+     "negative": 3,
+     "positive_share": 0.9333333333333333,
+     "days": 3,
+     "day_ci95_low": 2021.968251909761,
+     "day_ci95_high": 3988.268097839231,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 3587.5549499692324,
+      "2026-05-18": 3988.268097839231,
+      "2026-06-12": 2021.9682519097607
+     },
+     "day_mean_t_ci95_low": 618.07696436885,
+     "day_mean_t_ci95_high": 5780.450568776633,
+     "median": 3150.3470839260312,
+     "weighted_mean": 4527.551765062563,
+     "mean_of_day_means": 3199.2637665727416,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.6108289516054184,
+    "saving_tree_int8_zero": 0.5964836626838794,
+    "saving_teacher_zero_guard": 0.6108289516054184,
+    "saving_tree_int8_zero_guard": 0.5964836626838794
+   },
+   "guard_fail_share": 0.0
+  },
+  "all": {
+   "symbol_days": 48,
+   "gain": {
+    "walk": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1921.686605895283,
+      "t_ci95_low": 755.2976774966378,
+      "t_ci95_high": 3088.0755342939283,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1198.275245054673,
+      "day_ci95_high": 3277.162973036988,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1198.275245054673,
+       "2026-05-18": 1289.6215995941875,
+       "2026-06-12": 3277.162973036988
+      },
+      "day_mean_t_ci95_low": -996.5918245710975,
+      "day_mean_t_ci95_high": 4839.965036361664,
+      "median": 757.8581562213665,
+      "weighted_mean": 1726.0129699119354,
+      "mean_of_day_means": 1921.686605895283,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1873.5789616520187,
+      "t_ci95_low": 619.1609573694577,
+      "t_ci95_high": 3127.9969659345797,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 3,
+      "positive_share": 0.9375,
+      "days": 3,
+      "day_ci95_low": 1120.8117544714876,
+      "day_ci95_high": 3141.998002374475,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1120.8117544714876,
+       "2026-05-18": 1357.927128110093,
+       "2026-06-12": 3141.9980023744747
+      },
+      "day_mean_t_ci95_low": -871.0515603468564,
+      "day_mean_t_ci95_high": 4618.209483650893,
+      "median": 639.7986168200471,
+      "weighted_mean": 1757.132690419467,
+      "mean_of_day_means": 1873.5789616520185,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1922.6472462989852,
+      "t_ci95_low": 756.4286127942689,
+      "t_ci95_high": 3088.8658798037013,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1202.8989695444689,
+      "day_ci95_high": 3277.162973036988,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1202.8989695444689,
+       "2026-05-18": 1287.8797963154989,
+       "2026-06-12": 3277.162973036988
+      },
+      "day_mean_t_ci95_low": -993.269191523191,
+      "day_mean_t_ci95_high": 4838.563684121162,
+      "median": 757.8581562213665,
+      "weighted_mean": 1726.0188307289486,
+      "mean_of_day_means": 1922.6472462989852,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1874.5289728040204,
+      "t_ci95_low": 620.2829045386093,
+      "t_ci95_high": 3128.7750410694316,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 45,
+      "negative": 3,
+      "positive_share": 0.9375,
+      "days": 3,
+      "day_ci95_low": 1125.4035912061815,
+      "day_ci95_high": 3141.998002374475,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1125.4035912061813,
+       "2026-05-18": 1356.1853248314044,
+       "2026-06-12": 3141.9980023744747
+      },
+      "day_mean_t_ci95_low": -867.2359531199156,
+      "day_mean_t_ci95_high": 4616.293898727956,
+      "median": 639.7986168200471,
+      "weighted_mean": 1757.1384751219734,
+      "mean_of_day_means": 1874.52897280402,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1894.1251589769774,
+      "t_ci95_low": 733.6158417703359,
+      "t_ci95_high": 3054.634476183619,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 47,
+      "negative": 1,
+      "positive_share": 0.9791666666666666,
+      "days": 3,
+      "day_ci95_low": 986.9615565074108,
+      "day_ci95_high": 3237.191868274636,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 986.9615565074109,
+       "2026-05-18": 1458.222052148886,
+       "2026-06-12": 3237.1918682746355
+      },
+      "day_mean_t_ci95_low": -1053.9432621027192,
+      "day_mean_t_ci95_high": 4842.193580056674,
+      "median": 786.1890562425942,
+      "weighted_mean": 1692.1376279675144,
+      "mean_of_day_means": 1894.1251589769774,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1852.7516276029055,
+      "t_ci95_low": 618.7145741543329,
+      "t_ci95_high": 3086.7886810514783,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 978.7830887732365,
+      "day_ci95_high": 3126.8229803781437,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 978.7830887732366,
+       "2026-05-18": 1452.6488136573362,
+       "2026-06-12": 3126.822980378144
+      },
+      "day_mean_t_ci95_low": -950.6729419052958,
+      "day_mean_t_ci95_high": 4656.176197111106,
+      "median": 682.5664478461267,
+      "weighted_mean": 1737.5290491014682,
+      "mean_of_day_means": 1852.7516276029055,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1936.5065487254997,
+      "t_ci95_low": 786.5933554672126,
+      "t_ci95_high": 3086.4197419837865,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 47,
+      "negative": 1,
+      "positive_share": 0.9791666666666666,
+      "days": 3,
+      "day_ci95_low": 1082.3311355890435,
+      "day_ci95_high": 3237.191868274636,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1082.3311355890435,
+       "2026-05-18": 1489.9966423128203,
+       "2026-06-12": 3237.1918682746355
+      },
+      "day_mean_t_ci95_low": -907.1362652633306,
+      "day_mean_t_ci95_high": 4780.14936271433,
+      "median": 786.1890562425942,
+      "weighted_mean": 1692.4596889961258,
+      "mean_of_day_means": 1936.5065487254997,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1890.4170309568701,
+      "t_ci95_low": 663.8459931790983,
+      "t_ci95_high": 3116.988068734642,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 46,
+      "negative": 2,
+      "positive_share": 0.9583333333333334,
+      "days": 3,
+      "day_ci95_low": 1060.0047086711957,
+      "day_ci95_high": 3126.8229803781437,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 1060.0047086711957,
+       "2026-05-18": 1484.4234038212703,
+       "2026-06-12": 3126.822980378144
+      },
+      "day_mean_t_ci95_low": -821.2301472901124,
+      "day_mean_t_ci95_high": 4602.064209203852,
+      "median": 682.5664478461267,
+      "weighted_mean": 1737.817339645763,
+      "mean_of_day_means": 1890.4170309568701,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    },
+    "short_k0.5": {
+     "saving_teacher_zero": {
+      "n": 48,
+      "mean": 1599.2472112233947,
+      "t_ci95_low": 457.76316473490306,
+      "t_ci95_high": 2740.7312577118864,
+      "p_sign_flip": 6.999930000699993e-05,
+      "positive": 41,
+      "negative": 7,
+      "positive_share": 0.8541666666666666,
+      "days": 3,
+      "day_ci95_low": 745.0004161140038,
+      "day_ci95_high": 2876.44801174734,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 745.000416114004,
+       "2026-05-18": 1176.2932058088413,
+       "2026-06-12": 2876.4480117473395
+      },
+      "day_mean_t_ci95_low": -1200.1619328854492,
+      "day_mean_t_ci95_high": 4398.6563553322385,
+      "median": 465.280050763448,
+      "weighted_mean": 1284.6339554425679,
+      "mean_of_day_means": 1599.2472112233947,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero": {
+      "n": 48,
+      "mean": 1524.8019753302353,
+      "t_ci95_low": 303.7073671033279,
+      "t_ci95_high": 2745.8965835571425,
+      "p_sign_flip": 0.0005099949000509995,
+      "positive": 40,
+      "negative": 8,
+      "positive_share": 0.8333333333333334,
+      "days": 3,
+      "day_ci95_low": 714.4978749747779,
+      "day_ci95_high": 2721.3124767213267,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 714.4978749747779,
+       "2026-05-18": 1138.5955742946005,
+       "2026-06-12": 2721.3124767213267
+      },
+      "day_mean_t_ci95_low": -1102.627572236036,
+      "day_mean_t_ci95_high": 4152.231522896506,
+      "median": 382.28579193150483,
+      "weighted_mean": 1277.1957436767873,
+      "mean_of_day_means": 1524.801975330235,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_teacher_zero_guard": {
+      "n": 48,
+      "mean": 1641.6286009719176,
+      "t_ci95_low": 509.96762734522827,
+      "t_ci95_high": 2773.289574598607,
+      "p_sign_flip": 9.99990000099999e-06,
+      "positive": 41,
+      "negative": 7,
+      "positive_share": 0.8541666666666666,
+      "days": 3,
+      "day_ci95_low": 840.3699951956365,
+      "day_ci95_high": 2876.44801174734,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 840.3699951956366,
+       "2026-05-18": 1208.067795972776,
+       "2026-06-12": 2876.4480117473395
+      },
+      "day_mean_t_ci95_low": -1053.8435728948273,
+      "day_mean_t_ci95_high": 4337.100774838662,
+      "median": 465.280050763448,
+      "weighted_mean": 1284.9560164711793,
+      "mean_of_day_means": 1641.6286009719172,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     },
+     "saving_tree_int8_zero_guard": {
+      "n": 48,
+      "mean": 1562.4673786841995,
+      "t_ci95_low": 348.05764072208694,
+      "t_ci95_high": 2776.877116646312,
+      "p_sign_flip": 0.00013999860001399987,
+      "positive": 40,
+      "negative": 8,
+      "positive_share": 0.8333333333333334,
+      "days": 3,
+      "day_ci95_low": 795.7194948727371,
+      "day_ci95_high": 2721.3124767213267,
+      "day_resamples": 10000,
+      "day_means": {
+       "2026-05-15": 795.7194948727372,
+       "2026-05-18": 1170.370164458535,
+       "2026-06-12": 2721.3124767213267
+      },
+      "day_mean_t_ci95_low": -973.644097228389,
+      "day_mean_t_ci95_high": 4098.578854596788,
+      "median": 382.28579193150483,
+      "weighted_mean": 1277.484034221082,
+      "mean_of_day_means": 1562.4673786841995,
+      "positive_days": 3,
+      "positive_day_share": 1.0
+     }
+    }
+   },
+   "always_post": {
+    "walk": {
+     "n": 48,
+     "mean": 2087.023444485331,
+     "t_ci95_low": 824.5280273212502,
+     "t_ci95_high": 3349.5188616494115,
+     "p_sign_flip": 0.0009099909000909991,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 836.1481378462512,
+     "day_ci95_high": 2740.1789464375593,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2684.743249172181,
+      "2026-05-18": 2740.1789464375593,
+      "2026-06-12": 836.1481378462513
+     },
+     "day_mean_t_ci95_low": -604.8983244423325,
+     "day_mean_t_ci95_high": 4778.945213412994,
+     "median": 2062.1781399901074,
+     "weighted_mean": 3180.7633523873315,
+     "mean_of_day_means": 2087.023444485331,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short": {
+     "n": 48,
+     "mean": 1912.0487457523302,
+     "t_ci95_low": 635.8154081487016,
+     "t_ci95_high": 3188.282083355959,
+     "p_sign_flip": 0.0023499765002349977,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 531.2844701548687,
+     "day_ci95_high": 2821.605800009334,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 2821.6058000093335,
+      "2026-05-18": 2383.2559670927876,
+      "2026-06-12": 531.2844701548687
+     },
+     "day_mean_t_ci95_low": -1107.9109751005374,
+     "day_mean_t_ci95_high": 4932.008466605197,
+     "median": 1922.961472200406,
+     "weighted_mean": 2898.8086115952838,
+     "mean_of_day_means": 1912.0487457523298,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    },
+    "short_k0.5": {
+     "n": 48,
+     "mean": 3080.9155777155393,
+     "t_ci95_low": 1645.5366275907684,
+     "t_ci95_high": 4516.29452784031,
+     "p_sign_flip": 0.00013999860001399987,
+     "positive": 43,
+     "negative": 5,
+     "positive_share": 0.8958333333333334,
+     "days": 3,
+     "day_ci95_low": 1865.5707263614793,
+     "day_ci95_high": 3837.4092962083996,
+     "day_resamples": 10000,
+     "day_means": {
+      "2026-05-15": 3837.4092962084,
+      "2026-05-18": 3539.7667105767378,
+      "2026-06-12": 1865.5707263614788
+     },
+     "day_mean_t_ci95_low": 440.30510704951575,
+     "day_mean_t_ci95_high": 5721.526048381562,
+     "median": 3137.501493259998,
+     "weighted_mean": 4524.242235939748,
+     "mean_of_day_means": 3080.915577715539,
+     "positive_days": 3,
+     "positive_day_share": 1.0
+    }
+   },
+   "post_rate": {
+    "saving_teacher_zero": 0.5977720375381519,
+    "saving_tree_int8_zero": 0.5898541389480276,
+    "saving_teacher_zero_guard": 0.5989116327204872,
+    "saving_tree_int8_zero_guard": 0.5910372966373328
+   },
+   "guard_fail_share": 0.0026851929296308687
+  }
+ },
+ "preregistration": "T78",
+ "model_pin": "frozen-t65",
+ "routed_takes": true,
+ "route_delays_ns": [
+  [
+   350000
+  ]
+ ],
+ "verdicts": {
+  "primary": {
+   "mean_of_day_means": 1599.2472112233947,
+   "days": 3,
+   "expected_days": 3,
+   "positive_days": 3,
+   "status": "confirmed",
+   "failing": [],
+   "policy": "saving_teacher_zero",
+   "scenario": "short_k0.5"
+  },
+  "secondary_guard": {
+   "mean_of_day_means": 1641.6286009719172,
+   "days": 3,
+   "expected_days": 3,
+   "positive_days": 3,
+   "status": "confirmed",
+   "failing": [],
+   "policy": "saving_teacher_zero_guard",
+   "scenario": "short_k0.5"
+  }
+ }
+}

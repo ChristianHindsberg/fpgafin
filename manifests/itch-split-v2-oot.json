@@ -1,0 +1,81 @@
+{
+ "schema": "itch-split-v2-oot",
+ "contract": "itch-v1",
+ "name": "out-of-time v2",
+ "parent": "manifests/itch-split-v1.json",
+ "universe": [
+  "CETX",
+  "WVE",
+  "QBTS",
+  "SOXL",
+  "INTC",
+  "WBD",
+  "RGTI",
+  "IREN",
+  "TQQQ",
+  "SOFI",
+  "BMNR",
+  "TWG",
+  "FULC",
+  "SMCI",
+  "RKLB",
+  "CIFR"
+ ],
+ "universe_rule": "unchanged: the 16 symbols were chosen from the 2025-12-08 scan only; the 2026 days apply no new selection",
+ "days": {
+  "train": [
+   "2025-12-08",
+   "2025-12-09",
+   "2025-12-10"
+  ],
+  "validation": [
+   "2025-12-11"
+  ],
+  "test": [
+   "2025-12-12"
+  ],
+  "out_of_time_test": [
+   "2026-05-15",
+   "2026-05-18",
+   "2026-06-12"
+  ]
+ },
+ "held_out_symbols": [
+  "FULC",
+  "RGTI",
+  "SOXL",
+  "WVE"
+ ],
+ "held_out_rule": "unchanged from itch-split-v1",
+ "sealed": "the v1 test day 2025-12-12 is already opened and stays so. The three out-of-time days are evaluation only: every model, shift, threshold and kernel is frozen from v1, nothing is refit or retuned on them.",
+ "day_labels": "the out-of-time day dates are taken from the raw file names and confirmed by matching each file's last Nasdaq trade before 16:00 to the published daily close (results/date-check/)",
+ "frozen_artifacts": [
+  "results/itch-models/",
+  "results/itch-protection/protection-tree-int8.json",
+  "results/itch-protection/report.json (thresholds)"
+ ],
+ "universe_rule_2026": {
+  "note": "days on which a symbol passes the v1 universe rule (round lot 100, $5-$60, >=5000 executions); results are reported for all 16 symbols and for the passing symbol-days only; symbols not listed pass on none of the listed exceptions below",
+  "passing_on_all_three_days": [
+   "QBTS",
+   "RGTI",
+   "SOFI",
+   "BMNR",
+   "SMCI",
+   "CIFR"
+  ],
+  "passing_on_some_days": {
+   "WVE": [
+    "2026-05-18"
+   ],
+   "WBD": [
+    "2026-05-15",
+    "2026-06-12"
+   ],
+   "IREN": [
+    "2026-05-15",
+    "2026-05-18"
+   ]
+  }
+ }
+}

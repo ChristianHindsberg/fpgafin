@@ -1,0 +1,30 @@
+{
+ "name": "date-check",
+ "title": "Trading dates of the 2026 ITCH sample files, confirmed by closing prices",
+ "command": "last C/P execution price before 16:00 in data/itch/derived/<day>/<SYMBOL>.npz (lab machine) vs published daily closes (query1.finance.yahoo.com v8 chart API)",
+ "git_commit": "1d3e866",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "lab machine (ITCH) and laptop (published closes)",
+ "inputs": [
+  "data/itch/derived/2026-05-15|05-18|06-12/{INTC,SOFI,SMCI}.npz",
+  "Yahoo Finance daily closes"
+ ],
+ "hypothesis": "The files itch50_05_15.gz, itch50_05_18.gz and S061226-v50.txt.gz are the sessions of 2026-05-15, 2026-05-18 and 2026-06-12, as their names suggest.",
+ "how_to_analyse": {
+  "tables": {
+   "date_check.csv": "one row per day and symbol: last Nasdaq trade before 16:00 vs the published consolidated close",
+   "neighbours.csv": "INTC closes on adjacent days, to show the match is specific"
+  },
+  "plots": [
+   "bar: abs_diff per day and symbol"
+  ],
+  "confirms_if": "every abs_diff is a few cents while adjacent days differ by dollars",
+  "refutes_if": "a day matches an adjacent date better"
+ },
+ "evidence_label": "data provenance check",
+ "caveats": [
+  "the last Nasdaq trade is not the official closing auction price, so cent-level differences are expected",
+  "published closes from one public source"
+ ]
+}

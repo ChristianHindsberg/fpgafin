@@ -1,0 +1,30 @@
+{
+ "name": "t69-saving-tree-rtl",
+ "title": "Saving tree as an RTL research core",
+ "command": "python -m src.commands.saving_tree_rtl <lab worktree>/results/t65-saving-fidelity/models/f2f4__contract/saving-tree-int8.json --output-dir results/t69-saving-tree-rtl",
+ "git_commit": "2b63104209860dd4a218b1f3e196fb1e09961f31",
+ "git_dirty": false,
+ "date": "2026-10-27",
+ "machine": "lab machine",
+ "inputs": [
+  {
+   "path": "<lab worktree>/results/t65-saving-fidelity/models/f2f4__contract/saving-tree-int8.json",
+   "sha256": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6"
+  }
+ ],
+ "hypothesis": "T69 (docs/preregistrations/T69-saving-tree-rtl.md): the frozen T65 f2f4__contract saving INT8 tree, rendered as a weights-in-logic core, reproduces the Python integer reference bit-exactly on every golden vector, 3 cycles per input, one input per cycle.",
+ "how_to_analyse": {
+  "tables": {
+   "fpgafin_itch_models.json": "golden inputs and expected saving_score; structure and latency",
+   "bundle-tree/": "two-slot tree bundle for the C++ oracle"
+  },
+  "plots": [],
+  "confirms_if": "iverilog and the C++ oracle reproduce every golden output",
+  "refutes_if": "any golden output differs"
+ },
+ "evidence_label": "research-rtl-core",
+ "caveats": [
+  "A research core outside the deployment bundle and rtl/generated.",
+  "Simulation and out-of-context builds are not board evidence; cycle counts are not latency measurements."
+ ]
+}

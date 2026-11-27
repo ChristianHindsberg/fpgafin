@@ -1,0 +1,34 @@
+{
+ "name": "t64-sim-fidelity-2025-12-12",
+ "title": "Simulator fidelity and fee regimes: headline numbers under F2-F5",
+ "command": "python -m src.commands.itch_fidelity report --split manifests/itch-split-v1.json --models results/itch-models --tapes results/t64-fidelity/tapes.json --output-dir results/t64-fidelity",
+ "git_commit": "7a363f07314ab900be5df05e0e24238fc5c03ecc",
+ "git_dirty": false,
+ "date": "2026-10-27",
+ "machine": "lab machine",
+ "inputs": [
+  "results/t64-fidelity/components/2025-12-12/*.npz",
+  "manifests/itch-split-v1.json",
+  "results/itch-models/policy.json",
+  "results/t64-fidelity/tapes.json"
+ ],
+ "hypothesis": "The headline signs survive the audit fixes: capping sweep-through fills (F2) makes Gate A always-post less negative but still negative; the Nasdaq Tape C default rebate (F5) lowers the must-complete always-post saving by about 270 per candidate; under the $0.0010 access-fee cap the held-out must-complete always-post saving falls below +300.",
+ "how_to_analyse": {
+  "tables": {
+   "headline.csv": "the published headline cells for every variant and fee regime: mean, percentile bootstrap, exact sign-flip p and t interval over symbol-days, and the paired change against baseline at contract fees",
+   "cells.csv": "the same for every latency, bound and policy",
+   "report.json": "per-symbol-day values, tapes, depth-walk diagnostics"
+  },
+  "plots": [],
+  "confirms_if": "gate_a always_post stays negative under f2_sweep_cap but rises; must_complete always_post at tape_default is ~270 below contract; cap10_* held-out must_complete always_post is below +300",
+  "refutes_if": "f2 turns Gate A always-post positive or leaves it unchanged, the tape default moves the saving by far more or less than ~270, or the capped-fee saving stays above +300"
+ },
+ "evidence_label": "research-model-one-week; secondary analysis of frozen decisions under simulator and fee variants, not a policy and not a profitability claim",
+ "caveats": [
+  "Every variant is an analysis option; the itch-v1 labels and contract are unchanged (baseline reproduces the published cells).",
+  "Fee regimes are applied linearly after simulation; per-tape rebates use the ITCH Stock Directory market category of the sealed day.",
+  "The depth walk sees displayed liquidity only (no hidden orders, no impact on other participants).",
+  "Held-out n = 4 symbol-days: the smallest two-sided sign-flip p is 0.125.",
+  "Latencies inside the 30 us race window are bracketed by the bounds, not resolved."
+ ]
+}

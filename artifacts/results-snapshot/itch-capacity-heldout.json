@@ -1,0 +1,1577 @@
+{
+ "AAL": {
+  "2021-07-13": {
+   "orders": 340413,
+   "overflows": 491,
+   "outside_window_adds": 3754,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 22129,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "AHPI": {
+  "2021-07-13": {
+   "orders": 293219,
+   "overflows": 0,
+   "outside_window_adds": 349,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 5,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3253,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "AMAT": {
+  "2019-01-30": {
+   "orders": 518973,
+   "overflows": 0,
+   "outside_window_adds": 1243,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3769,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "AMC": {
+  "2021-07-13": {
+   "orders": 644926,
+   "overflows": 72548,
+   "outside_window_adds": 23304,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 26341,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "AMD": {
+  "2019-01-30": {
+   "orders": 970510,
+   "overflows": 9,
+   "outside_window_adds": 2053,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 15286,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2020-01-30": {
+   "orders": 1220991,
+   "overflows": 0,
+   "outside_window_adds": 3076,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 13077,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "ATOS": {
+  "2021-07-13": {
+   "orders": 200899,
+   "overflows": 0,
+   "outside_window_adds": 725,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 7,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 6114,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "BAC": {
+  "2021-07-13": {
+   "orders": 421229,
+   "overflows": 0,
+   "outside_window_adds": 49,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1498,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "BLIN": {
+  "2021-07-13": {
+   "orders": 101803,
+   "overflows": 0,
+   "outside_window_adds": 134,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 3,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3249,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "BMNR": {
+  "2026-05-15": {
+   "orders": 476520,
+   "overflows": 0,
+   "outside_window_adds": 158,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 596,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-18": {
+   "orders": 480449,
+   "overflows": 0,
+   "outside_window_adds": 130,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 555,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-06-12": {
+   "orders": 392338,
+   "overflows": 0,
+   "outside_window_adds": 72,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 756,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "CCL": {
+  "2020-01-30": {
+   "orders": 256784,
+   "overflows": 0,
+   "outside_window_adds": 29,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 486,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "CETX": {
+  "2019-01-30": {
+   "orders": 360,
+   "overflows": 0,
+   "outside_window_adds": 3,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 215,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 138,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2020-01-30": {
+   "orders": 1441,
+   "overflows": 0,
+   "outside_window_adds": 17,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 38,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 405,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2021-07-13": {
+   "orders": 24071,
+   "overflows": 0,
+   "outside_window_adds": 48,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 9,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1961,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-05-15": {
+   "orders": 2822,
+   "overflows": 0,
+   "outside_window_adds": 40,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 1569,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 821,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-05-18": {
+   "orders": 3636,
+   "overflows": 0,
+   "outside_window_adds": 39,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 2385,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 817,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-06-12": {
+   "orders": 3016,
+   "overflows": 0,
+   "outside_window_adds": 71,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 1,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 296,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "CIFR": {
+  "2026-05-15": {
+   "orders": 644580,
+   "overflows": 0,
+   "outside_window_adds": 1016,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 5612,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-18": {
+   "orders": 618363,
+   "overflows": 0,
+   "outside_window_adds": 1056,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 4944,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-06-12": {
+   "orders": 1227850,
+   "overflows": 0,
+   "outside_window_adds": 1513,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 4823,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "CMCSA": {
+  "2019-01-30": {
+   "orders": 415944,
+   "overflows": 0,
+   "outside_window_adds": 163,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3346,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 424120,
+   "overflows": 0,
+   "outside_window_adds": 335,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3127,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "CRON": {
+  "2019-01-30": {
+   "orders": 370737,
+   "overflows": 0,
+   "outside_window_adds": 1405,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 8333,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "CSCO": {
+  "2019-01-30": {
+   "orders": 423946,
+   "overflows": 0,
+   "outside_window_adds": 938,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 7860,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 563957,
+   "overflows": 0,
+   "outside_window_adds": 2054,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 12853,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "EBAY": {
+  "2019-01-30": {
+   "orders": 289784,
+   "overflows": 0,
+   "outside_window_adds": 231,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1888,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "FULC": {
+  "2020-01-30": {
+   "orders": 2346,
+   "overflows": 0,
+   "outside_window_adds": 19,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 176,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 2931,
+   "overflows": 0,
+   "outside_window_adds": 52,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 319,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 19870,
+   "overflows": 0,
+   "outside_window_adds": 13,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 2,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 368,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-05-18": {
+   "orders": 23664,
+   "overflows": 0,
+   "outside_window_adds": 16,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 2,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 399,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-06-12": {
+   "orders": 25920,
+   "overflows": 0,
+   "outside_window_adds": 18,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 6,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 511,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "GM": {
+  "2021-07-13": {
+   "orders": 395144,
+   "overflows": 0,
+   "outside_window_adds": 376,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1754,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "INTC": {
+  "2019-01-30": {
+   "orders": 609179,
+   "overflows": 0,
+   "outside_window_adds": 3918,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 11853,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 839367,
+   "overflows": 0,
+   "outside_window_adds": 3544,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 9621,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 379933,
+   "overflows": 12561,
+   "outside_window_adds": 8633,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 27057,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-15": {
+   "orders": 2258139,
+   "overflows": 1236424,
+   "outside_window_adds": 52110,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32634,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 2969999,
+   "overflows": 1204082,
+   "outside_window_adds": 55246,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32542,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 2907953,
+   "overflows": 771377,
+   "outside_window_adds": 57364,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32546,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "IREN": {
+  "2026-05-15": {
+   "orders": 2212491,
+   "overflows": 1700,
+   "outside_window_adds": 19202,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 22467,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 3206198,
+   "overflows": 354,
+   "outside_window_adds": 19808,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 21780,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 3219404,
+   "overflows": 389,
+   "outside_window_adds": 21833,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 21094,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "JD": {
+  "2020-01-30": {
+   "orders": 395241,
+   "overflows": 0,
+   "outside_window_adds": 758,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 4138,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "LK": {
+  "2020-01-30": {
+   "orders": 277556,
+   "overflows": 0,
+   "outside_window_adds": 1572,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 5659,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "MDLZ": {
+  "2020-01-30": {
+   "orders": 257332,
+   "overflows": 0,
+   "outside_window_adds": 334,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1041,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "MRVL": {
+  "2020-01-30": {
+   "orders": 402328,
+   "overflows": 0,
+   "outside_window_adds": 167,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3768,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "MU": {
+  "2019-01-30": {
+   "orders": 617765,
+   "overflows": 0,
+   "outside_window_adds": 4737,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 11059,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 740224,
+   "overflows": 0,
+   "outside_window_adds": 3161,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 8347,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "NIO": {
+  "2021-07-13": {
+   "orders": 562991,
+   "overflows": 0,
+   "outside_window_adds": 5601,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 10200,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "OSAT": {
+  "2021-07-13": {
+   "orders": 198090,
+   "overflows": 0,
+   "outside_window_adds": 535,
+   "harmful_outside_adds": 2,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 5252,
+   "outside_touch_removals": 1,
+   "exact_on_chip": false,
+   "verdict": "outside-touch removal"
+  }
+ },
+ "PFE": {
+  "2019-01-30": {
+   "orders": 322112,
+   "overflows": 0,
+   "outside_window_adds": 37,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 965,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "PLUG": {
+  "2021-07-13": {
+   "orders": 342023,
+   "overflows": 448,
+   "outside_window_adds": 13748,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 22314,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "QBTS": {
+  "2026-05-15": {
+   "orders": 673081,
+   "overflows": 0,
+   "outside_window_adds": 1403,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3304,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-18": {
+   "orders": 607180,
+   "overflows": 0,
+   "outside_window_adds": 1529,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 2959,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-06-12": {
+   "orders": 1097286,
+   "overflows": 0,
+   "outside_window_adds": 2023,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3488,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "QCOM": {
+  "2019-01-30": {
+   "orders": 399546,
+   "overflows": 0,
+   "outside_window_adds": 4412,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 5210,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "RGTI": {
+  "2026-05-15": {
+   "orders": 762966,
+   "overflows": 58,
+   "outside_window_adds": 7021,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 21213,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 606538,
+   "overflows": 48,
+   "outside_window_adds": 7173,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 20765,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 1497418,
+   "overflows": 276,
+   "outside_window_adds": 8585,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 22950,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "RKLB": {
+  "2026-05-15": {
+   "orders": 637234,
+   "overflows": 2842,
+   "outside_window_adds": 66847,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 26735,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 874302,
+   "overflows": 5695,
+   "outside_window_adds": 51111,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 28786,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 946958,
+   "overflows": 10199,
+   "outside_window_adds": 90036,
+   "harmful_outside_adds": 20638,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 135955,
+   "peak_live": 21835,
+   "outside_touch_removals": 4692,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "SMCI": {
+  "2020-01-30": {
+   "orders": 3263,
+   "overflows": 0,
+   "outside_window_adds": 26,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 221,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 7562,
+   "overflows": 0,
+   "outside_window_adds": 45,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 362,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 877606,
+   "overflows": 2184,
+   "outside_window_adds": 14890,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 26769,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 1055396,
+   "overflows": 904,
+   "outside_window_adds": 13332,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 25360,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 1101984,
+   "overflows": 1964,
+   "outside_window_adds": 12645,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 111165,
+   "peak_live": 19567,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "SOFI": {
+  "2021-07-13": {
+   "orders": 99737,
+   "overflows": 0,
+   "outside_window_adds": 2610,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 15828,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 248488,
+   "overflows": 33109,
+   "outside_window_adds": 11038,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32273,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 327740,
+   "overflows": 42989,
+   "outside_window_adds": 11152,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32167,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 346133,
+   "overflows": 19664,
+   "outside_window_adds": 6410,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 45052,
+   "peak_live": 28101,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "SOXL": {
+  "2019-01-30": {
+   "orders": 164186,
+   "overflows": 0,
+   "outside_window_adds": 316,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 445,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 312497,
+   "overflows": 0,
+   "outside_window_adds": 93598,
+   "harmful_outside_adds": 109,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 526,
+   "outside_touch_removals": 462,
+   "exact_on_chip": false,
+   "verdict": "outside-touch removal"
+  },
+  "2021-07-13": {
+   "orders": 425749,
+   "overflows": 0,
+   "outside_window_adds": 322,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3182,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 2189067,
+   "overflows": 17521,
+   "outside_window_adds": 176953,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 21401,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 4817248,
+   "overflows": 9668,
+   "outside_window_adds": 851169,
+   "harmful_outside_adds": 236296,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 19447,
+   "outside_touch_removals": 307656,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 2443719,
+   "overflows": 21960,
+   "outside_window_adds": 469727,
+   "harmful_outside_adds": 162929,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 285570,
+   "peak_live": 21274,
+   "outside_touch_removals": 231956,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "SPCE": {
+  "2021-07-13": {
+   "orders": 483252,
+   "overflows": 0,
+   "outside_window_adds": 4006,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 6524,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "T": {
+  "2019-01-30": {
+   "orders": 362584,
+   "overflows": 0,
+   "outside_window_adds": 51,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3351,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 354632,
+   "overflows": 0,
+   "outside_window_adds": 32,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1499,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "TLRY": {
+  "2021-07-13": {
+   "orders": 420309,
+   "overflows": 15295,
+   "outside_window_adds": 14497,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 26202,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "TQQQ": {
+  "2019-01-30": {
+   "orders": 610253,
+   "overflows": 0,
+   "outside_window_adds": 2319,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 5080,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 1806195,
+   "overflows": 0,
+   "outside_window_adds": 3061,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 4399,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 2979974,
+   "overflows": 0,
+   "outside_window_adds": 12124,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 16005,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 3456978,
+   "overflows": 824124,
+   "outside_window_adds": 34916,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32265,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-05-18": {
+   "orders": 3718127,
+   "overflows": 1280316,
+   "outside_window_adds": 36975,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 32184,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  },
+  "2026-06-12": {
+   "orders": 5228403,
+   "overflows": 1845707,
+   "outside_window_adds": 29758,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 342982,
+   "peak_live": 32204,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "overflow"
+  }
+ },
+ "TVIX": {
+  "2019-01-30": {
+   "orders": 583607,
+   "overflows": 0,
+   "outside_window_adds": 1986,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 3955,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 985099,
+   "overflows": 0,
+   "outside_window_adds": 3351,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 4408,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "TWG": {
+  "2026-05-15": {
+   "orders": 961,
+   "overflows": 0,
+   "outside_window_adds": 44,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 1,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 214,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-05-18": {
+   "orders": 1125,
+   "overflows": 0,
+   "outside_window_adds": 32,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 1,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 244,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-06-12": {
+   "orders": 1187,
+   "overflows": 0,
+   "outside_window_adds": 29,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 1,
+   "wide_orders": 0,
+   "large_refs": 172,
+   "peak_live": 178,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "UAL": {
+  "2021-07-13": {
+   "orders": 373133,
+   "overflows": 0,
+   "outside_window_adds": 10054,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 14879,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "UVXY": {
+  "2020-01-30": {
+   "orders": 691773,
+   "overflows": 0,
+   "outside_window_adds": 30,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 636,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 795044,
+   "overflows": 0,
+   "outside_window_adds": 62,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 664,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "VALE": {
+  "2019-01-30": {
+   "orders": 365755,
+   "overflows": 0,
+   "outside_window_adds": 7,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 743,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "VIAC": {
+  "2020-01-30": {
+   "orders": 253102,
+   "overflows": 0,
+   "outside_window_adds": 680,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 2271,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "VXX": {
+  "2020-01-30": {
+   "orders": 649699,
+   "overflows": 0,
+   "outside_window_adds": 139,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1014,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 695054,
+   "overflows": 0,
+   "outside_window_adds": 34,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 427,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "VXXB": {
+  "2019-01-30": {
+   "orders": 553290,
+   "overflows": 0,
+   "outside_window_adds": 29,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 377,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "VZ": {
+  "2019-01-30": {
+   "orders": 326303,
+   "overflows": 0,
+   "outside_window_adds": 119,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1360,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "WBD": {
+  "2026-05-15": {
+   "orders": 44944,
+   "overflows": 0,
+   "outside_window_adds": 1207,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 10449,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-18": {
+   "orders": 41569,
+   "overflows": 0,
+   "outside_window_adds": 1153,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 10505,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-06-12": {
+   "orders": 71718,
+   "overflows": 0,
+   "outside_window_adds": 622,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 14040,
+   "peak_live": 7191,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "large reference"
+  }
+ },
+ "WVE": {
+  "2019-01-30": {
+   "orders": 9120,
+   "overflows": 0,
+   "outside_window_adds": 267,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 364,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2020-01-30": {
+   "orders": 13433,
+   "overflows": 0,
+   "outside_window_adds": 247,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 686,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2021-07-13": {
+   "orders": 5882,
+   "overflows": 0,
+   "outside_window_adds": 150,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 576,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  },
+  "2026-05-15": {
+   "orders": 41601,
+   "overflows": 0,
+   "outside_window_adds": 764,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 3,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1785,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-05-18": {
+   "orders": 56091,
+   "overflows": 0,
+   "outside_window_adds": 761,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 11,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1768,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  },
+  "2026-06-12": {
+   "orders": 30045,
+   "overflows": 0,
+   "outside_window_adds": 590,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 3,
+   "wide_orders": 0,
+   "large_refs": 3323,
+   "peak_live": 1221,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ },
+ "XLE": {
+  "2021-07-13": {
+   "orders": 543604,
+   "overflows": 0,
+   "outside_window_adds": 410,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 0,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 1848,
+   "outside_touch_removals": 0,
+   "exact_on_chip": true,
+   "verdict": "exact"
+  }
+ },
+ "ZVZZT": {
+  "2020-01-30": {
+   "orders": 21471,
+   "overflows": 0,
+   "outside_window_adds": 22,
+   "harmful_outside_adds": 0,
+   "off_grid_inside": 4,
+   "wide_orders": 0,
+   "large_refs": 0,
+   "peak_live": 467,
+   "outside_touch_removals": 0,
+   "exact_on_chip": false,
+   "verdict": "off-grid"
+  }
+ }
+}

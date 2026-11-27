@@ -1,0 +1,33 @@
+{
+ "name": "itch-curve",
+ "title": "Latency-to-value curve and implementations placed on it",
+ "command": "python -m src.commands.itch_curve results/itch-models/report.json --models rtl/generated/fpgafin_itch_models.json --cpu results/itch-models/cpu-benchmark.json --output-dir results/itch-curve",
+ "git_commit": null,
+ "git_dirty": null,
+ "date": "2026-10-09",
+ "machine": "not recorded (written afterwards from the documented command)",
+ "inputs": [
+  "results/itch-models/report.json",
+  "rtl/generated/fpgafin_itch_models.json",
+  "results/itch-models/cpu-benchmark.json"
+ ],
+ "hypothesis": "Decision latency between about 60 ns and tens of us makes no measurable difference to the value of the tree policy's decisions in replay; the first measurable decay appears between about 100 us and 1 ms. So the four implementations (CPU, serial MLP, pipelined MLP, tree) all sit on the flat part and are not separable by value.",
+ "how_to_analyse": {
+  "tables": {
+   "implementations.csv": "export table: each implementation's decision latency (ns), source and its value on the curve (optimistic and pessimistic bound); CPU per-call timings",
+   "value_curves.csv": "export table: value per candidate against latency_ns per policy and race bound",
+   "curve.json": "source: curve points, always_post and oracle references, implementations list"
+  },
+  "plots": [
+   "value_mean (pessimistic and optimistic) against latency_ns, log x, with the implementations as points and the 30 us race window shaded (curve.png)"
+  ],
+  "confirms_if": "the pessimistic curve is flat from the fastest implementation to tens of us (differences inside value_ci95) and decays beyond ~100 us",
+  "refutes_if": "value changes beyond the CI between the implementations' latencies, or the curve is not monotone-flat below the race window"
+ },
+ "evidence_label": "research-model-one-week",
+ "caveats": [
+  "Latencies are decision-compute only (cycles at 50 MHz, C++ benchmark for CPU), excluding network and host; none is end-to-end.",
+  "Every point below the 30 us race window is inside one replay-ambiguity band.",
+  "One sealed test day; held-out symbols n=4."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "vivado-sweep-50mhz-c742fd2",
+ "title": "Vivado 50 MHz directive sweep after pipelining the book second-best search (RTL c742fd2)",
+ "command": "boards/nexys_a7/build.sh <design> with 10 placement/routing directive combinations (sweep run on the lab machine; outputs in <lab scratch>/sweep50/)",
+ "git_commit": "c742fd2",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "lab machine, Vivado 2025.2",
+ "inputs": [
+  "RTL of d695697",
+  "boards/nexys_a7/build.tcl",
+  "<lab scratch>/sweep50/"
+ ],
+ "hypothesis": "Registering the second-best search masks in TWAIT removes the 34-level critical path, so every directive variant of eth and uart_itch closes 50 MHz with clearly positive slack.",
+ "how_to_analyse": {
+  "tables": {
+   "sweep.csv": "one row per design and directive pair: wns_ns and whs_ns (routed, ns), met = true when wns_ns >= 0"
+  },
+  "plots": [
+   "dot plot of wns_ns per place_directive, one panel per design, zero line marked"
+  ],
+  "confirms_if": "met is true for all or nearly all rows, and the Default row matches the board build (eth +0.227, uart_itch +0.159)",
+  "refutes_if": "several directives fail or WNS spreads across zero; here uart_itch AltSpreadLogic_high fails (-0.273 ns), so the margin is thin"
+ },
+ "evidence_label": "provisional-smoke-hardware (timing closure only, not board evidence)",
+ "caveats": [
+  "Vivado 2025.2 on the lab machine; no placement seed option for this part; Vivado 2026.1 untested",
+  "Compare with results/vivado-sweep-50mhz (RTL d695697): eth worst +0.035 ns, uart_itch worst -0.273 ns"
+ ]
+}

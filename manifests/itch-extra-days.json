@@ -1,0 +1,39 @@
+{
+ "schema": "itch-extra-days-v1",
+ "base_url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/",
+ "purpose": "Evaluation-only ITCH days for the across-years race study (role years) and a second sealed Gate A day (role sealed). Frozen v1 shifts, models, protection tree and thresholds; nothing is refit on these days. scripts/reproduce.sh (data, years, sealed) reads this file: a day is added by adding an entry, and downloaded only once its status is approved or later.",
+ "names_from": "file names recorded in the repository (docs/DATA.md file table and naming patterns; an earlier data-setup note listed 01302019, 03272019, 07302019, 08302019, 10302019, 12302019, 01302020, S101819, S071321, S081321 and S112825 from the EMI listing). The listing itself was not re-fetched for this manifest; sizes are only known as 3.5-6 GB for the older files.",
+ "statuses": {
+  "candidate": "named in the repository docs; not approved for download",
+  "approved": "approved for download; the data stage downloads it",
+  "downloaded": "downloaded and hashed (data/itch/<file>.download.json)",
+  "extracted": "scanned and extracted (manifests/itch-<day>.json written; raw file deleted)",
+  "processed": "the years or sealed stage has run on it",
+  "excluded": "not used (reason in note)"
+ },
+ "date_rule": "inferred_date comes from the file name; it is confirmed only by the closing-price comparison (src.commands.itch_extra_days date-check), because ITCH System Event messages carry no calendar date",
+ "days": [
+  {"file": "01302019.NASDAQ_ITCH50.gz", "inferred_date": "2019-01-30", "status": "processed", "role": "years",
+   "note": "confirmed by closes; results/years-replication (2026-10-09)"},
+  {"file": "03272019.NASDAQ_ITCH50.gz", "inferred_date": "2019-03-27", "status": "processed", "role": "years"},
+  {"file": "07302019.NASDAQ_ITCH50.gz", "inferred_date": "2019-07-30", "status": "processed", "role": "years"},
+  {"file": "08302019.NASDAQ_ITCH50.gz", "inferred_date": "2019-08-30", "status": "candidate", "role": "years",
+   "note": "Friday before Labor Day (a full trading day)"},
+  {"file": "10302019.NASDAQ_ITCH50.gz", "inferred_date": "2019-10-30", "status": "extracted", "role": "years",
+   "listing_bytes": 3872931242,
+   "note": "FOMC announcement day. T70 fresh day: downloaded 2026-10-27 (UTC), confirmed by closes (results/date-check-extra/2019-10-30.json), raw file deleted"},
+  {"file": "12302019.NASDAQ_ITCH50.gz", "inferred_date": "2019-12-30", "status": "extracted", "role": "years",
+   "listing_bytes": 3524013057,
+   "note": "T70 fresh day: downloaded 2026-10-27 (UTC), confirmed by closes (results/date-check-extra/2019-12-30.json), raw file deleted"},
+  {"file": "S101819-v50.txt.gz", "inferred_date": "2019-10-18", "status": "candidate", "role": "years",
+   "note": "monthly options expiration day"},
+  {"file": "01302020.NASDAQ_ITCH50.gz", "inferred_date": "2020-01-30", "status": "processed", "role": "years",
+   "note": "confirmed by closes; results/years-replication (2026-10-09). No other 2020 file is on the EMI listing (re-checked 2026-10-26). T70 re-downloaded and re-extracted it on 2026-10-27 (UTC): same SHA-256, every symbol file identical"},
+  {"file": "S071321-v50.txt.gz", "inferred_date": "2021-07-13", "status": "processed", "role": "years",
+   "note": "confirmed by closes; results/years-replication (2026-10-09). T70 re-downloaded and re-extracted it on 2026-10-27 (UTC): same SHA-256, every symbol file identical"},
+  {"file": "S081321-v50.txt.gz", "inferred_date": "2021-08-13", "status": "processed", "role": "years"},
+  {"file": "S112825-v50.txt.gz", "inferred_date": "2025-11-28", "status": "processed", "role": "sealed",
+   "listing_bytes": 4735308661,
+   "note": "day after Thanksgiving, early close (13:00); the only unused 2025-2026 file recorded in the docs. A half session: the Gate A metrics on it are reported separately from 2025-12-12"}
+ ]
+}

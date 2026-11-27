@@ -1,0 +1,35 @@
+{
+ "name": "itch-models",
+ "title": "itch-v1 posting models: prediction, Gate A and the value curve",
+ "command": "python -m src.commands.itch_train",
+ "git_commit": "6c97c89d26f844b85a4dc9d9852e29de7703f18c",
+ "git_dirty": true,
+ "date": "2026-10-06",
+ "machine": "not recorded (documented in docs/RESULTS_ITCH.md)",
+ "inputs": [
+  "data/itch/derived/<day>/<SYMBOL>.npz (2025-12-08..12, 16 symbols)",
+  "split itch-split-v1 in report.json"
+ ],
+ "hypothesis": "Passive fills at the touch are adversely selected by more than the assumed rebate, and a 20-feature hardware-computable model ranks that toxicity: its top-10% posting beats random posting at the same rate on the sealed test day, also after INT8 quantization (tree and MLP).",
+ "how_to_analyse": {
+  "tables": {
+   "prediction.csv (export)": "fill/markout metrics per run, split and model; brier_skill and markout_skill are 1 - model/baseline",
+   "value_curves.csv (export)": "value per candidate against latency_ns, policy and race bound; pessimistic is the bound a claim must survive",
+   "ranking.csv (export)": "top-fraction value per model against random_same_rate"
+  },
+  "plots": [
+   "value_mean vs latency_ns per policy (log x), pessimistic and optimistic",
+   "ranking value vs target_fraction against random_same_rate",
+   "brier_skill per model and split"
+  ],
+  "confirms_if": "brier_skill > 0 on test_seen and test_held_out, top-fraction value is above random_same_rate with a CI excluding 0 (see paired-tests), and the INT8 models match the teacher",
+  "refutes_if": "skill is 0 or negative on held-out symbols, or top-fraction value is not above random posting at the same rate"
+ },
+ "evidence_label": "research-model-one-week",
+ "caveats": [
+  "One week of public sample data, 12 seen and 4 held-out symbols, one sealed test day.",
+  "Assumed fees: maker rebate $0.0020, taker $0.0030 per share.",
+  "Commit is the training provenance from bundle-tree/model_manifest.json (dirty tree); machine and exact run date are not recorded in report.json.",
+  "Not a market policy and not economic evidence."
+ ]
+}

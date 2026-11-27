@@ -1,0 +1,48 @@
+{
+ "name": "race-replay",
+ "title": "Probabilistic race replay: P(win | L), protection value curve and MSL",
+ "command": "python -m src.commands.itch_race_replay report --split manifests/itch-split-v1.json --race-timing results/race-timing --output-dir results/race-replay",
+ "stages": [
+  "replay (sharded by --symbols)",
+  "validate",
+  "report"
+ ],
+ "git_commit": "86e673d994b450ecebfd7d589c3edf587454031b",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "manifests/itch-split-v1.json",
+  "results/race-timing/*/*.json",
+  "data/itch/derived/<test day>/*.npz",
+  "results/itch-protection/{report,protection-tree-int8}.json",
+  "results/itch-models/policy.json"
+ ],
+ "hypothesis": "Replacing the +-30 us optimistic/pessimistic bracket by the measured competitor reaction-time distribution gives a P(win | L) and a protection-value curve whose minimum sufficient latency (MSL) can be read off with bootstrap bands. Valid only if the validation gate passes (this run: passed).",
+ "how_to_analyse": {
+  "tables": {
+   "p_win.csv": "one row per race type, scope (pooled/seen/held_out/symbol:X) and latency; key columns upper_conditional, upper, lower with 95% bootstrap bands over symbol-days. These clip negative density bins, which biases the excess mass up and P(win) down (synthetic gate: mass 0.334 vs true 0.3), so 'upper' is an estimate, not a strict bound; *_unclipped columns keep the negative bins",
+   "value_curve.csv": "one row per split, policy, mode and latency; key columns value_per_order, benefit_per_order (over keep), p_win (replay races won), contested_share",
+   "msl.csv": "one row per split, policy, mode, kind (value|benefit) and tolerance; msl_ns (log-linearly interpolated first crossing) with bootstrap band (0 = below 1 us, inf = beyond 1 ms)",
+   "paired_tests.csv": "one row per latency pair: value(L_a) - value(L_b) over symbol-days with bootstrap and sign-flip p-values",
+   "validation.csv": "one row per gate component with pass flag"
+  },
+  "plots": [
+   "p_win.csv: latency_ns (log) vs upper_conditional, grouped by race, bands lo/hi",
+   "value_curve.csv: latency_ns (log) vs benefit_per_order, grouped by mode, split by split"
+  ],
+  "confirms_if": "the gate passes (synthetic recovery, replay known answer, population placebo, and per split the shuffled-trigger benefit is flat from 1 to 30 us while the real-trigger benefit drops more over 1 to 30 us than the placebo). The disp_* versus env_* envelope is a reported diagnostic (report.json gate.envelope_diagnostic), not a gate condition; disp_* use the pessimistic tie bound only",
+  "refutes_if": "the gate fails, or the real-trigger benefit drop over 1 to 30 us is not larger than the shuffled-trigger placebo's"
+ },
+ "evidence_label": "research result on public sample data (not a policy)",
+ "caveats": [
+  "No market impact: outcomes at exact L are fixed by the observed event stream; the dispersion modes assume our latency spread equals the market's relative reaction spread (s=1) or its square root (s=0.5)",
+  "Reaction mass beyond 200 us is dropped (placebos disagree there)",
+  "P(win) curves clip negative density bins: biased estimates (excess mass too high, 'upper' too low), measured on the synthetic gate; unclipped variants are reported",
+  "MSL is the log-linearly interpolated first crossing of a two-sided band of relative width p around the L=0 value (scan from the left; 0 if the first positive grid point fails); bootstrap curves that re-enter the band are not counted",
+  "Population P(win) curves pool all 80 symbol-days including the sealed test day; nothing is tuned on it and the dispersion kernel excludes the test day",
+  "Paired tests are unadjusted for multiplicity (see SUMMARY.md)",
+  "L is an exchange-to-exchange latency; on-chip 0.44-0.54 us is not such an L",
+  "One sealed test day; held-out set is 4 symbols, so sign-flip tests cannot reach small p"
+ ]
+}

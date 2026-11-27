@@ -1,0 +1,7 @@
+component,passed
+synthetic_recovery_0,True
+synthetic_recovery_1,True
+replay_known_answer,True
+population_placebo_gate,True
+value_placebo_held_out,True
+value_placebo_seen,True

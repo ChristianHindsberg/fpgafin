@@ -1,0 +1,23 @@
+{
+ "schema": "itch-venues-v1",
+ "note": "Nasdaq BX and PSX TotalView-ITCH 5.0 sample days used by T50 (evaluation only). Downloaded 2026-10-16 on the lab machine from the EMI server. The server's .md5sum files for these dates return an HTTP 404 page, so md5 and SHA-256 were computed locally, the size was checked against the server's Content-Length, and gzip -t passed. EMI lists BX and PSX files only from 2018-01-30 to 2020-01-30. These two dates are the ones that also have an extracted Nasdaq day (data/itch/derived/<day>). Extraction used the Nasdaq per-day universe (manifests/itch-universe-<day>.json, plus the v1 symbols present, as in data/itch/derived/<day>/extract-universe.json) and found zero anomalies. The raw files are kept on the lab machine (data/venues/<venue>/) while T50 and T59 run.",
+ "base_url": "https://emi.nasdaq.com/ITCH",
+ "entries": [
+  {"venue": "bx", "day": "2019-03-27", "file": "20190327.BX_ITCH_50.gz",
+   "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/20190327.BX_ITCH_50.gz",
+   "bytes": 1209123918, "md5": "b7290665462667acbb9f22022120ee7b",
+   "sha256": "fabdd996d0cde9920707b4b41206e448872fa1de723753c34147b844f54dd017"},
+  {"venue": "bx", "day": "2019-07-30", "file": "20190730.BX_ITCH_50.gz",
+   "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/20190730.BX_ITCH_50.gz",
+   "bytes": 391242214, "md5": "cd44b749e5ea7c930f429d8256d2eae1",
+   "sha256": "a0a057010cc5172cfaf2d8a7b4d5f133557fa47b3a5837fcf985b6e5533e50eb"},
+  {"venue": "psx", "day": "2019-03-27", "file": "20190327.PSX_ITCH_50.gz",
+   "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20PSX%20ITCH/20190327.PSX_ITCH_50.gz",
+   "bytes": 816988479, "md5": "375f379fe30fb109e2f3616493c1816a",
+   "sha256": "7c0e4a8917b17ff509b1b66c778d75326fc8f2349db22e251327c07849ceefc8"},
+  {"venue": "psx", "day": "2019-07-30", "file": "20190730.PSX_ITCH_50.gz",
+   "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20PSX%20ITCH/20190730.PSX_ITCH_50.gz",
+   "bytes": 411831929, "md5": "683dfc2661cf47be52567f357b473607",
+   "sha256": "aa879bd7eacb0d4474ef5a14c356ecb5a9f2b60bca76a3d81f42658fc48f94bb"}
+ ]
+}

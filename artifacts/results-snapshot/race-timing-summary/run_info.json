@@ -1,0 +1,35 @@
+{
+ "name": "race-timing-summary",
+ "title": "Competing reaction times after a sweep, pooled over symbol-days",
+ "command": "python -m src.commands.race_timing_summary results/race-timing --output-dir results/race-timing-summary",
+ "git_commit": "86e673d994b450ecebfd7d589c3edf587454031b",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "results/race-timing"
+ ],
+ "hypothesis": "After a sweep empties the touch, other participants react with a measurable excess hazard of cancels (same side, other side) and next sweeps, concentrated at 20-200 us, so a response inside the 30 us race window is contested but not decided: the share of competing responses arriving at or after a latency L is the chance an order sent with latency L is still ahead of them.",
+ "how_to_analyse": {
+  "tables": {
+   "after_share.csv": "one row per reaction, placebo kind and latency (ns): after_share is the share of triggered competing responses at or after that latency, with bootstrap band over symbol-days",
+   "density.csv": "one row per reaction, placebo and lag bin: excess hazard density of the response after the trigger (per trigger, and per us)",
+   "windows.csv": "excess mass per trigger inside each window (ns) per reaction and placebo",
+   "event_pairs.csv": "one row per event-type pair: pooled inter-event gap mode, band (>=70% of peak) and bootstrap interval of the mode (us)",
+   "summary.json": "everything above plus the symbol-day list"
+  },
+  "plots": [
+   "after_share vs latency_ns (log x), one line per reaction, shaded band; mark the 30 us race window",
+   "excess_density_per_us vs lag (log x) per reaction",
+   "event_pairs: mode_us with the CI as error bars per pair"
+  ],
+  "confirms_if": "excess mass is far above the placebo (placebo gate: ~0.005 per trigger) and after_share stays high (>0.9) below ~10 us and falls through 20-200 us",
+  "refutes_if": "excess mass is not above the placebo, or the density is flat in lag, or after_share falls well below 1 already at 1 us (competitors faster than replay can resolve)"
+ },
+ "evidence_label": "exploratory, pooled over symbol-days (one week of sample data)",
+ "caveats": [
+  "Not a race-win probability for any strategy and not a latency claim for our hardware.",
+  "Latencies inside the 30 us race window are not resolvable by replay.",
+  "Sample ITCH timestamps are exchange time; per-participant identity is unknown."
+ ]
+}

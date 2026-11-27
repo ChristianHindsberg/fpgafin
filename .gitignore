@@ -1,0 +1,62 @@
+# Local data and generated artifacts
+/data/*
+!/data/.gitkeep
+/results/*
+!/results/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.hypothesis/
+*.egg-info/
+build/
+build*/
+dist/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/ssh/
+id_rsa*
+id_ed25519*
+id_ecdsa*
+
+# Figure PDFs are written next to the PNGs but not committed
+/figures/*.pdf
+
+# FPGA/simulation outputs (prefer results/ for builds)
+.Xil/
+obj_dir/
+sim_build/
+*.jou
+*.wdb
+*.vcd
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Logs, local databases and model weights
+*.log
+nohup.out
+*.db
+*.sqlite
+*.pt
+*.pkl
+*.ckpt
+
+# Raw market data (download with scripts/reproduce.sh, see docs/DATA.md)
+*.txt.gz
+*.npz
+
+# FPGA build outputs
+*.bit
+*.dcp

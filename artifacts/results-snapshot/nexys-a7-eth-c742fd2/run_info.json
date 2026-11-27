@@ -1,0 +1,33 @@
+{
+ "name": "nexys-a7-eth-c742fd2",
+ "title": "eth at 50 MHz with the pipelined book search (c742fd2): full trading days on the board",
+ "command": "boards/nexys_a7/check_eth_model.py --board 192.168.1.128 --itch data/itch/derived/<day>/<SYMBOL>.npz --minutes 390 [--protect] --output results/nexys-a7-eth-c742fd2/replays*/<day>_<SYMBOL>.json",
+ "git_commit": "c742fd2",
+ "git_dirty": false,
+ "date": "2026-10-09",
+ "machine": "laptop (board on USB/Ethernet); bitstream built on the lab machine, Vivado 2025.2",
+ "inputs": [
+  "data/itch/derived/2025-12-08..12/<SYMBOL>.npz",
+  "results/itch-models/"
+ ],
+ "hypothesis": "Registering the book second-best search keeps every decision, feature and protection action bit-exact on the board over full trading days, with unchanged on-chip cycle counts (22-27 posting, 22-29 protection).",
+ "how_to_analyse": {
+  "tables": {
+   "board_runs.csv (export)": "one row per transcript: golden vectors per core, decisions expected/received/bit_exact, gaps, latency p50/p99/max cycles",
+   "board_latency.csv (export)": "last-byte-to-verdict histogram per replay and action (cycles, ns)",
+   "builds.csv (export)": "routed WNS/WHS, utilization, provenance of this build"
+  },
+  "plots": [
+   "board_latency: count vs latency_ns per action (histogram)",
+   "bit_exact_share per symbol-day (should be 1)"
+  ],
+  "confirms_if": "failures = 0, decisions_bit_exact = decisions_expected with no gaps, mismatches = 0 for every core, and latency p99 within a few cycles of p50",
+  "refutes_if": "any mismatch, missing or unexpected decision, or a latency tail that grows with load"
+ },
+ "evidence_label": "provisional-smoke-hardware",
+ "caveats": [
+  "On-chip cycles from the last ITCH byte to the verdict; not end-to-end latency",
+  "One board, direct link, replayed sample data",
+  "routed WNS +1.635 ns"
+ ]
+}

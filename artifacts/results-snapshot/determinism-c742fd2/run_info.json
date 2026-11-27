@@ -1,0 +1,32 @@
+{
+ "name": "determinism",
+ "title": "FPGA latency determinism, CPU tail and risk-gate counts",
+ "command": "python -m src.commands.determinism_report --cpu-log results/determinism/cpu_raw.txt --output-dir results/determinism-c742fd2",
+ "git_commit": "86e673d994b450ecebfd7d589c3edf587454031b",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "results/nexys-a7-eth-c742fd2",
+  "results/determinism/cpu_raw.txt"
+ ],
+ "hypothesis": "The on-chip ITCH path has bounded, nearly constant last-byte-to-verdict latency (22-29 cycles at 50 MHz, set by message type and gate path) while a CPU model call has a heavy tail (max about 4-12x its p99), and the risk gate overrides a measurable share of decisions.",
+ "how_to_analyse": {
+  "tables": {
+   "table.csv": "one row per scope (fpga_posting, fpga_protection, cpu_model_only) and action: count, min/p50/p99/p99.9/max in cycles or ns/call, unit, ns columns and the distinct cycle values seen",
+   "report.json": "same plus the risk-gate counts per day (accepted/refused orders) and the demo limits"
+  },
+  "plots": [
+   "bar of p50/p99/p99.9/max in ns per scope and action (log y) to show the FPGA spread against the CPU tail",
+   "histogram of FPGA cycles per action (board_latency.csv in the export)"
+  ],
+  "confirms_if": "FPGA max/p50 stays near 1.2 and the distinct cycle set is small, while the CPU max/p99 is >> 1",
+  "refutes_if": "FPGA latency has an unbounded tail or depends on load, or CPU tails are as tight as the FPGA's"
+ },
+ "evidence_label": "provisional-smoke-hardware",
+ "caveats": [
+  "FPGA: on-chip last-byte-to-verdict cycles at 50 MHz, not end-to-end latency.",
+  "CPU: model-only per-call time on a shared lab machine, no feature extraction or I/O; different scope, not a race.",
+  "RKLB is excluded (failed-closed transcript); gate has demo limits and no value effect was computed."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "itch-universe-v1",
+ "selected_from": "S120825-v50.txt.gz",
+ "selected_from_sha256": "3e3d43c0c827b3d589eee64631b5e5401a39f9c922f29b18bad4a055eb922aa0",
+ "rule": "round_lot 100, $5-$60 last add price, >=5000 executions, alphabetic, top by executions",
+ "symbols": [
+  "CETX",
+  "WVE",
+  "QBTS",
+  "SOXL",
+  "INTC",
+  "WBD",
+  "RGTI",
+  "IREN",
+  "TQQQ",
+  "SOFI",
+  "BMNR",
+  "TWG",
+  "FULC",
+  "SMCI",
+  "RKLB",
+  "CIFR"
+ ]
+}

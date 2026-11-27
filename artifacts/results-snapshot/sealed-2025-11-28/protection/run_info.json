@@ -1,0 +1,32 @@
+{
+ "name": "protection-protection",
+ "title": "Frozen INT8 protection tree (learned cancel vs keep) on out-of-time days",
+ "command": "python -m src.commands.itch_protection data/itch/derived --split results/sealed-2025-11-28/split.json --policy results/itch-models/policy.json --output-dir results/sealed-2025-11-28/protection --evaluate-days 2025-11-28",
+ "git_commit": "99f32a951979fb888126a8501b24aaf1b2020b09",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "data/itch/derived/{2025-11-28}/*.npz",
+  "results/sealed-2025-11-28/split.json",
+  "results/itch-models/policy.json",
+  "results/itch-protection/protection-tree-int8.json",
+  "results/itch-protection/report.json (threshold only)"
+ ],
+ "hypothesis": "The frozen tree's cancel beats keep-all at every latency and bound on days it was not fitted or tuned on.",
+ "how_to_analyse": {
+  "tables": {
+   "summary.csv": "scope (all16/rule_pass), day, group, latency, bound; benefit_tree_minus_keep with paired bootstrap CI and sign-flip p (src/research/paired_tests.py)",
+   "per_symbol_day.csv": "value per order per symbol-day, policy, latency, bound"
+  },
+  "plots": [],
+  "confirms_if": "benefit positive with the CI above 0 and nearly all symbol-days positive",
+  "refutes_if": "the benefit is not positive or the tree loses to keep on many symbol-days"
+ },
+ "evidence_label": "out-of-time replication on public sample data (research result, not a policy); frozen artifacts, no refit",
+ "caveats": [
+  "Day labels come from file names, not message content.",
+  "No model, shift, threshold, kernel or bundle was refit.",
+  "Not a market policy; no latency claim for our hardware."
+ ]
+}

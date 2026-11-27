@@ -1,0 +1,35 @@
+[project]
+name = "fpgafin"
+version = "0.1.0"
+description = "Latency-aware passive execution research"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Christian Hindsberg", email = "christian.hindsberg@outlook.com"}]
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "matplotlib>=3.10,<3.11",
+    "numba>=0.61,<0.62",
+    "numpy>=1.24,<2",
+    "scikit-learn>=1.5,<2",
+]
+
+[dependency-groups]
+# Installed by default with `uv sync`.
+dev = ["pytest>=8"]
+# Host side of the Nexys UART checks: `uv sync --group board`.
+board = ["pyserial>=3.5"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = "test_*.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "UP", "I"]

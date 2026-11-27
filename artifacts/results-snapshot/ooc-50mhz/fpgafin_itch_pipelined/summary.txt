@@ -1,0 +1,3 @@
+top fpgafin_itch_pipelined
+wns_ns 3.817
+whs_ns 0.090

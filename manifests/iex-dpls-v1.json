@@ -1,0 +1,62 @@
+{
+ "schema": "iex-dpls-v1",
+ "note": "IEX HIST DEEP+ (feed DPLS) pcapng files behind T59 and T77-T79. Hashes copied 2026-11-08 from data/iex/*.sha256 on the lab machine, where each file was hashed after download; the pcaps were deleted after extraction. HIST links are pre-signed and expire, so there is no fixed URL: get a fresh link for the day from listing_url, download the file named here, and compare its SHA-256. Byte counts are the API's size field as logged in docs/DATA.md (all six days). Terms: IEX Historical Data Terms of Use (docs/DATA.md, Licences and redistribution).",
+ "listing_url": "https://iextrading.com/api/1.0/hist?date=<YYYYMMDD>",
+ "entries": [
+  {
+   "day": "2025-11-28",
+   "file": "20251128_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 4313169306,
+   "sha256": "03b0663ada73b5c23d347dbb5c65332cd8975e3c9b6ba466fecb05b326622256",
+   "used_by": [
+    "T79"
+   ]
+  },
+  {
+   "day": "2025-12-08",
+   "file": "20251208_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 8992353997,
+   "sha256": "e4a7f8cbe152947c12fa88a68148fcdca9b206e5bfc992d90973a3673f15d6ab",
+   "used_by": [
+    "T59"
+   ]
+  },
+  {
+   "day": "2025-12-12",
+   "file": "20251212_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 12711108353,
+   "sha256": "5fc7c8e9d1d1115fe7fef8a0d04660a93e1e3efec7b7dc38449749fecd7abe0a",
+   "used_by": [
+    "T59",
+    "T77"
+   ]
+  },
+  {
+   "day": "2026-05-15",
+   "file": "20260515_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 11905260029,
+   "sha256": "1b917e6101c1e1af9e082a5c79961e97e66d123d94aefbe7db0efc154ce2c683",
+   "used_by": [
+    "T78"
+   ]
+  },
+  {
+   "day": "2026-05-18",
+   "file": "20260518_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 14210389328,
+   "sha256": "a5239f606eb25a11b6621a379e4c6a77ea96545bee6e2482ee5e72d15a6173a2",
+   "used_by": [
+    "T78"
+   ]
+  },
+  {
+   "day": "2026-06-12",
+   "file": "20260612_IEXTP1_DPLS1.0.pcap.gz",
+   "bytes": 14691476825,
+   "sha256": "383413ae0b0b29b1974d3ffdc8bedced651f5a3e83434f157332e00ca7e746e1",
+   "used_by": [
+    "T78"
+   ]
+  }
+ ]
+}

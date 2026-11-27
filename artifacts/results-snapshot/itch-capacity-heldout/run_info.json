@@ -1,0 +1,36 @@
+{
+ "name": "itch-capacity-heldout",
+ "title": "On-chip order-book capacity per symbol-day",
+ "command": "python -m src.commands.itch_capacity --days 2026-05-15 2026-05-18 2026-06-12 2019-01-30 2020-01-30 2021-07-13 --output results/itch-capacity-heldout.json",
+ "git_commit": "1551ae8088640e1ba2bfbe79ef333b04d54a037f",
+ "git_dirty": false,
+ "date": "2026-10-12",
+ "machine": "lab machine",
+ "inputs": [
+  "data/itch/derived/2026-05-15",
+  "data/itch/derived/2026-05-18",
+  "data/itch/derived/2026-06-12",
+  "data/itch/derived/2019-01-30",
+  "data/itch/derived/2020-01-30",
+  "data/itch/derived/2021-07-13"
+ ],
+ "hypothesis": "The on-chip ITCH book (price ladder of 2**11 ticks around the median bid, bounded order table) holds the full day exactly for most symbol-days; symbol-days that exceed it are the ones the board cannot replay bit-exactly.",
+ "how_to_analyse": {
+  "tables": {
+   "capacity.csv": "export table: one row per symbol and day with the capacity report fields (orders, overflows, outside_window_adds, peak_live, exact_on_chip, ...)",
+   "../itch-capacity.json": "source {symbol: {day: report}}"
+  },
+  "plots": [
+   "symbol x day grid coloured by exact_on_chip",
+   "peak_live per symbol-day against the table size"
+  ],
+  "confirms_if": "the exact_on_chip count matches the symbol-days the board replays bit-exactly (37 of 80, docs/HARDWARE.md) and each failure names a resource (ladder range, order slots, off-grid prices)",
+  "refutes_if": "a symbol-day marked exact diverges on the board replay, or a failing day is marked exact"
+ },
+ "evidence_label": "provisional-smoke-hardware (model of the RTL book, not a board result)",
+ "caveats": [
+  "Ladder is placed from the median bid per symbol-day, as the board check does.",
+  "Software capacity model; the board replays are the hardware evidence.",
+  "run_info.json sits in results/itch-capacity/ beside the JSON the command writes (default results/itch-capacity.json)."
+ ]
+}

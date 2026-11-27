@@ -1,0 +1,46 @@
+{
+ "name": "t71-board-2026-11-08",
+ "title": "T71: the frozen saving tree in the board's tree slot, golden vectors and the QBTS slice over Ethernet and USB-UART",
+ "command": "lab machine, clean b3e49ce: GENERATED_DIR=results/t71-saving-board-rtl boards/nexys_a7/build.sh eth|uart_itch results/nexys-a7-<design>-saving-b3e49ce (Vivado 2025.2). Laptop: boards/nexys_a7/program.sh results/nexys-a7-<design>-saving-b3e49ce/fpgafin_nexys_<design>.bit; check_eth_model.py --board 192.168.1.128 (eth) or --serial COM6 (uart_itch) --models results/t71-saving-board-rtl/fpgafin_itch_models.json --saving results/t69-saving-tree-rtl/saving-tree-int8.json --itch data/itch/derived/2025-12-12/QBTS.npz --minutes 15 --output results/nexys-a7-<design>-saving-b3e49ce/host-transcript-qbts.json",
+ "git_commit": "b3e49cecb3e0a7e2fc48e71c76dbee0ce229c3a4",
+ "git_dirty": false,
+ "date": "2026-11-08",
+ "machine": "laptop (board on USB and Ethernet); builds on the lab machine",
+ "inputs": [
+  "data/itch/derived/2025-12-12/QBTS.npz",
+  "results/t71-saving-board-rtl/",
+  "results/t69-saving-tree-rtl/saving-tree-int8.json"
+ ],
+ "hypothesis": "Pre-registered in docs/preregistrations/T71-saving-tree-on-the-board.md (2026-10-26): P1 all 2,955 golden vectors bit-exact on every core; P2 every QBTS decision bit-exact and every action equal to the saving rule, no gaps; P3 22-27 cycles, with the sub-prediction skips 22-27 and posts 24-29.",
+ "how_to_analyse": {
+  "tables": {
+   "host-transcript-qbts.json": "models[*].mismatches (2,955 vectors), itch_replay.decisions_bit_exact, itch_replay.saving.actions_bit_exact, itch_replay.latency_histogram and latency_by_action ('post accepted', 'post' = refused by the gate, 'skip_or_keep')",
+   "slice-sim.json": "the RTL simulation of the same slice, for the cycle-histogram comparison"
+  },
+  "plots": [
+   "latency histogram per action, board against simulation"
+  ],
+  "confirms_if": "P1 and P2: mismatches 0, 1,044 of 1,044 decisions and actions, no gaps; P3 sub-prediction: skips 22-27, posts 24-29",
+  "refutes_if": "any mismatch, gap or action difference; a skip outside 22-27 or a post outside 24-29"
+ },
+ "evidence_label": "provisional-smoke-hardware",
+ "caveats": [
+  "On-chip cycles from the last ITCH byte to the verdict; not end-to-end latency",
+  "Board decisions are the candidate quote at the decision spacing, not T65/T66's must-complete candidates; nothing adds to T66's economic claim",
+  "Result: P1 and P2 hold; P3 as stated is refuted for posts (8 at 29 cycles); the sub-prediction holds",
+  "The gate's rate limit refused 14 posts in simulation and none on the board; cause inferred from the token-bucket RTL, not isolated"
+ ],
+ "outputs": {
+  "results/t71-saving-board-rtl/fpgafin_itch_models.json": "45f5242f8a78b712dc513e0819364eb9332f1faf920a3d62da4a399dcadd9a4a",
+  "results/t69-saving-tree-rtl/saving-tree-int8.json": "e884d29ac47044ff36cdce86416ff91eebff8a636667af23c40fd752f7f84ff6",
+  "results/t71-saving-board-rtl/slice-sim-qbts/slice-sim.json": "626651cb8a2d15552bab25f171dd9f4592bf4359e22617c02811a91db39792fe",
+  "results/nexys-a7-eth-saving-b3e49ce/manifest.json": "e2e79148a21ba1fb0c657a1c6d7d0c7d27aae52c9efdd5db9ae17a339206ebe1",
+  "results/nexys-a7-eth-saving-b3e49ce/fpgafin_nexys_eth.bit": "3c9638bc199efd18b33b8cc91770b259950eb7d0e5be8139cc0446a9d105a2fd",
+  "results/nexys-a7-eth-saving-b3e49ce/program.log": "677c813e8d783785748cc371961435092635887a32c1a4498be67a224195d387",
+  "results/nexys-a7-eth-saving-b3e49ce/host-transcript-qbts.json": "9d14da74dcd7e32e0f67bacd1464005351f4382c75446d99c268d613a6cd1e41",
+  "results/nexys-a7-uart_itch-saving-b3e49ce/manifest.json": "e9ee54c11d476a8ce487a03024466a5230439008395f1d0ed88d12e253e7c327",
+  "results/nexys-a7-uart_itch-saving-b3e49ce/fpgafin_nexys_uart_itch.bit": "763d9e6ae3b7a64d289822729c0c8782fe572bf85d5bf63718cb778e52ab461b",
+  "results/nexys-a7-uart_itch-saving-b3e49ce/program.log": "b6d66e6f887947d9e6f2afeb753b4cff02f54d1b25370d021475dd516d125f15",
+  "results/nexys-a7-uart_itch-saving-b3e49ce/host-transcript-qbts.json": "1a24761108283119c513703bd0f8e542f9b862257c2960648a9447dd46723d02"
+ }
+}

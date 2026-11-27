@@ -1,0 +1,89 @@
+{
+ "label": "test_held_out",
+ "policy": "tree_int8",
+ "fraction": 0.1,
+ "posted_fraction": 0.1307381133845342,
+ "race_window_ns": 30000,
+ "curve": {
+  "optimistic": {
+   "100": -32.32476769655256,
+   "1000": -32.32476769655256,
+   "10000": -32.32476769655256,
+   "30000": -32.32476769655256,
+   "100000": -32.325995594391465,
+   "1000000": -32.01214032766616,
+   "10000000": -29.94396431051278
+  },
+  "pessimistic": {
+   "100": -32.325995594391465,
+   "1000": -32.325995594391465,
+   "10000": -32.325995594391465,
+   "30000": -32.325995594391465,
+   "100000": -32.325995594391465,
+   "1000000": -32.01214032766616,
+   "10000000": -29.751008935828523
+  }
+ },
+ "always_post": {
+  "100": -861.9343669089451,
+  "1000": -861.8146724547411,
+  "10000": -860.4002270007184,
+  "30000": -860.1845367782067,
+  "100000": -856.9436179502586,
+  "1000000": -783.2450354235258,
+  "10000000": -727.2158554948019
+ },
+ "oracle": {
+  "100": 482.2008564224106,
+  "1000": 482.2008564224106,
+  "10000": 479.72139829294616,
+  "30000": 474.61649410498325,
+  "100000": 469.4688202352811,
+  "1000000": 430.8099970989974,
+  "10000000": 398.78975862416223
+ },
+ "implementations": [
+  {
+   "name": "tree (FPGA, model only)",
+   "latency_ns": 60.0,
+   "source": "generated RTL, fixed cycles",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  },
+  {
+   "name": "pipelined MLP (FPGA, model only)",
+   "latency_ns": 240.0,
+   "source": "generated RTL",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  },
+  {
+   "name": "serial MLP (FPGA, model only)",
+   "latency_ns": 25160.0,
+   "source": "generated RTL",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  },
+  {
+   "name": "ITCH byte to verdict, tree (FPGA)",
+   "latency_ns": 540.0,
+   "source": "board on-chip counter (eth, 50 MHz), includes book update",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  },
+  {
+   "name": "tree (CPU, C++ reference)",
+   "latency_ns": 434.9,
+   "source": "cpp/apps/model_benchmark.cpp, model only",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  },
+  {
+   "name": "mlp (CPU, C++ reference)",
+   "latency_ns": 2772.8,
+   "source": "cpp/apps/model_benchmark.cpp, model only",
+   "value_optimistic": -32.32476769655256,
+   "value_pessimistic": -32.325995594391465
+  }
+ ]
+}

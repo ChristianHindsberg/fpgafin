@@ -1,0 +1,3 @@
+top fpgafin_itch_serial
+wns_ns 3.070
+whs_ns 0.122

@@ -1,0 +1,36 @@
+{
+ "schema": "itch-universe-v1",
+ "selected_from": "S071321-v50.txt.gz",
+ "selected_from_sha256": "b39b72621a8bc3ff92601701e0e9bd93afbdf30fea2fd68cdbe83c6b0bfb8ccd",
+ "rule": "round_lot 100, $5-$60 last add price, >=5000 executions, alphabetic, top by executions",
+ "symbols": [
+  "AMC",
+  "AHPI",
+  "OSAT",
+  "SPCE",
+  "NIO",
+  "BLIN",
+  "UVXY",
+  "UAL",
+  "BAC",
+  "PLUG",
+  "TLRY",
+  "VXX",
+  "ATOS",
+  "AAL",
+  "GM",
+  "XLE"
+ ],
+ "label": "universe v2 (per-day, same rule as itch-universe-v1: round lot 100, last add price $5-$60, >=5000 executions, alphabetic, top 16 by executions)",
+ "trading_day": "2021-07-13",
+ "v1_symbols_present_for_reference": [
+  "CETX",
+  "WVE",
+  "SOXL",
+  "INTC",
+  "TQQQ",
+  "SOFI",
+  "FULC",
+  "SMCI"
+ ]
+}
